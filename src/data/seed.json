@@ -1,0 +1,1645 @@
+{
+ "products": [
+  {
+   "id": "platki-owsiane",
+   "name": "Płatki owsiane",
+   "kcal": 370,
+   "p": 13,
+   "c": 60,
+   "f": 7,
+   "price": 8,
+   "note": "marka sklepu, opak. 500 g–1 kg",
+   "verify": false
+  },
+  {
+   "id": "banan",
+   "name": "Banan",
+   "kcal": 89,
+   "p": 1.1,
+   "c": 23,
+   "f": 0.3,
+   "price": 6,
+   "note": "waga bez skórki (1 szt. ≈ 120 g)",
+   "verify": false
+  },
+  {
+   "id": "jablko",
+   "name": "Jabłko",
+   "kcal": 52,
+   "p": 0.3,
+   "c": 14,
+   "f": 0.2,
+   "price": 5,
+   "note": "1 szt. ≈ 200 g",
+   "verify": false
+  },
+  {
+   "id": "owoce-mrozone",
+   "name": "Owoce mrożone",
+   "kcal": 50,
+   "p": 1,
+   "c": 11,
+   "f": 0.3,
+   "price": 12,
+   "note": "opak. 450 g–1 kg",
+   "verify": false
+  },
+  {
+   "id": "maslo-orzechowe",
+   "name": "Masło orzechowe",
+   "kcal": 600,
+   "p": 25,
+   "c": 15,
+   "f": 50,
+   "price": 25,
+   "note": "100% orzechów",
+   "verify": false
+  },
+  {
+   "id": "miod",
+   "name": "Miód",
+   "kcal": 330,
+   "p": 0,
+   "c": 82,
+   "f": 0,
+   "price": 30,
+   "note": "",
+   "verify": false
+  },
+  {
+   "id": "czekolada-gorzka-70",
+   "name": "Czekolada gorzka 70%",
+   "kcal": 580,
+   "p": 8,
+   "c": 35,
+   "f": 43,
+   "price": 40,
+   "note": "tabliczka 100 g",
+   "verify": false
+  },
+  {
+   "id": "jajka",
+   "name": "Jajka",
+   "kcal": 143,
+   "p": 12.6,
+   "c": 0.7,
+   "f": 9.5,
+   "price": 17,
+   "note": "1 jajko ≈ 55 g bez skorupki",
+   "verify": false
+  },
+  {
+   "id": "mleko-wysokobialkowe",
+   "name": "Mleko wysokobiałkowe",
+   "kcal": 64,
+   "p": 8,
+   "c": 4.8,
+   "f": 1.5,
+   "price": 6,
+   "note": "Twoje: 80 g białka / 1 l – sprawdź kcal na etykiecie",
+   "verify": true
+  },
+  {
+   "id": "kasza-manna",
+   "name": "Kasza manna",
+   "kcal": 350,
+   "p": 10,
+   "c": 73,
+   "f": 1,
+   "price": 5,
+   "note": "opak. 500 g",
+   "verify": false
+  },
+  {
+   "id": "skyr-naturalny",
+   "name": "Skyr naturalny",
+   "kcal": 63,
+   "p": 12,
+   "c": 4,
+   "f": 0.2,
+   "price": 13,
+   "note": "Twój: 48 g białka / 400 g – sprawdź kcal na etykiecie",
+   "verify": true
+  },
+  {
+   "id": "twarog-poltlusty",
+   "name": "Twaróg półtłusty",
+   "kcal": 133,
+   "p": 18,
+   "c": 3.5,
+   "f": 4.5,
+   "price": 16,
+   "note": "kostka 250 g",
+   "verify": false
+  },
+  {
+   "id": "serek-wiejski",
+   "name": "Serek wiejski",
+   "kcal": 97,
+   "p": 11,
+   "c": 2,
+   "f": 5,
+   "price": 15,
+   "note": "kubek 200 g",
+   "verify": false
+  },
+  {
+   "id": "ser-zolty",
+   "name": "Ser żółty",
+   "kcal": 350,
+   "p": 25,
+   "c": 0,
+   "f": 27,
+   "price": 30,
+   "note": "plastry",
+   "verify": false
+  },
+  {
+   "id": "szynka-drobiowa",
+   "name": "Szynka drobiowa",
+   "kcal": 100,
+   "p": 18,
+   "c": 2,
+   "f": 2.5,
+   "price": 30,
+   "note": "plastry",
+   "verify": false
+  },
+  {
+   "id": "chleb-zytni-mieszany",
+   "name": "Chleb żytni / mieszany",
+   "kcal": 240,
+   "p": 7,
+   "c": 45,
+   "f": 2.5,
+   "price": 10,
+   "note": "1 kromka ≈ 40 g",
+   "verify": false
+  },
+  {
+   "id": "tortilla-wrap",
+   "name": "Tortilla (wrap)",
+   "kcal": 300,
+   "p": 8,
+   "c": 50,
+   "f": 7,
+   "price": 20,
+   "note": "1 placek ≈ 62 g",
+   "verify": false
+  },
+  {
+   "id": "piers-z-kurczaka",
+   "name": "Pierś z kurczaka",
+   "kcal": 110,
+   "p": 23,
+   "c": 0,
+   "f": 1.5,
+   "price": 25,
+   "note": "duże opakowania najtaniej, można mrozić",
+   "verify": false
+  },
+  {
+   "id": "filet-z-uda-kurczaka",
+   "name": "Filet z uda kurczaka",
+   "kcal": 125,
+   "p": 19,
+   "c": 0,
+   "f": 5.5,
+   "price": 22,
+   "note": "",
+   "verify": false
+  },
+  {
+   "id": "lopatka-wieprzowa",
+   "name": "Łopatka wieprzowa",
+   "kcal": 215,
+   "p": 17,
+   "c": 0,
+   "f": 16,
+   "price": 18,
+   "note": "w kawałku albo mielona",
+   "verify": false
+  },
+  {
+   "id": "mieso-mielone-wieprzowo-wolowe",
+   "name": "Mięso mielone wieprzowo-wołowe",
+   "kcal": 230,
+   "p": 17,
+   "c": 0,
+   "f": 18,
+   "price": 20,
+   "note": "opak. ok. 500 g",
+   "verify": false
+  },
+  {
+   "id": "tunczyk-w-sosie-wlasnym",
+   "name": "Tuńczyk w sosie własnym",
+   "kcal": 110,
+   "p": 25,
+   "c": 0,
+   "f": 1,
+   "price": 40,
+   "note": "waga po odsączeniu (puszka ≈ 120 g)",
+   "verify": false
+  },
+  {
+   "id": "ryz-bialy",
+   "name": "Ryż biały",
+   "kcal": 350,
+   "p": 7,
+   "c": 78,
+   "f": 0.6,
+   "price": 5,
+   "note": "waga suchego",
+   "verify": false
+  },
+  {
+   "id": "kasza-gryczana",
+   "name": "Kasza gryczana",
+   "kcal": 340,
+   "p": 13,
+   "c": 70,
+   "f": 2.5,
+   "price": 10,
+   "note": "waga suchej",
+   "verify": false
+  },
+  {
+   "id": "makaron",
+   "name": "Makaron",
+   "kcal": 350,
+   "p": 12,
+   "c": 72,
+   "f": 1.5,
+   "price": 7,
+   "note": "waga suchego",
+   "verify": false
+  },
+  {
+   "id": "makaron-proteinowy-lidl",
+   "name": "Makaron proteinowy (Lidl)",
+   "kcal": 355,
+   "p": 30,
+   "c": 45,
+   "f": 3,
+   "price": 26,
+   "note": "Twój: ok. 30 g białka / 100 g – sprawdź kcal i cenę",
+   "verify": true
+  },
+  {
+   "id": "ziemniaki",
+   "name": "Ziemniaki",
+   "kcal": 77,
+   "p": 2,
+   "c": 17,
+   "f": 0.1,
+   "price": 3,
+   "note": "waga surowych",
+   "verify": false
+  },
+  {
+   "id": "frytki-mrozone-do-piekarnika",
+   "name": "Frytki mrożone (do piekarnika)",
+   "kcal": 150,
+   "p": 2.5,
+   "c": 24,
+   "f": 4.5,
+   "price": 9,
+   "note": "piekarnik lub airfryer, bez smażenia w oleju",
+   "verify": false
+  },
+  {
+   "id": "passata-pomidorowa",
+   "name": "Passata pomidorowa",
+   "kcal": 35,
+   "p": 1.5,
+   "c": 7,
+   "f": 0.2,
+   "price": 8,
+   "note": "",
+   "verify": false
+  },
+  {
+   "id": "fasola-czerwona-puszka",
+   "name": "Fasola czerwona (puszka)",
+   "kcal": 110,
+   "p": 7,
+   "c": 17,
+   "f": 0.5,
+   "price": 8,
+   "note": "waga po odsączeniu",
+   "verify": false
+  },
+  {
+   "id": "kukurydza-puszka",
+   "name": "Kukurydza (puszka)",
+   "kcal": 80,
+   "p": 2.5,
+   "c": 15,
+   "f": 1.2,
+   "price": 9,
+   "note": "waga po odsączeniu",
+   "verify": false
+  },
+  {
+   "id": "warzywa-mrozone-mieszanka",
+   "name": "Warzywa mrożone (mieszanka)",
+   "kcal": 40,
+   "p": 2,
+   "c": 6,
+   "f": 0.3,
+   "price": 11,
+   "note": "opak. 450 g",
+   "verify": false
+  },
+  {
+   "id": "pomidor",
+   "name": "Pomidor",
+   "kcal": 18,
+   "p": 0.9,
+   "c": 3.9,
+   "f": 0.2,
+   "price": 12,
+   "note": "albo ogórek / papryka",
+   "verify": false
+  },
+  {
+   "id": "olej-rzepakowy",
+   "name": "Olej rzepakowy",
+   "kcal": 884,
+   "p": 0,
+   "c": 0,
+   "f": 100,
+   "price": 8,
+   "note": "",
+   "verify": false
+  }
+ ],
+ "meals": [
+  {
+   "id": "sniadanie-1",
+   "slot": "sniadanie",
+   "name": "Owsianka na wodzie + jajka",
+   "prep": "Płatki + 250 ml wody, mikrofala 2 min, banan i masło orzechowe. 3 jajka na twardo z meal prepu.",
+   "items": [
+    {
+     "productId": "platki-owsiane",
+     "g": 100
+    },
+    {
+     "productId": "banan",
+     "g": 120
+    },
+    {
+     "productId": "maslo-orzechowe",
+     "g": 20
+    },
+    {
+     "productId": "jajka",
+     "g": 165
+    }
+   ]
+  },
+  {
+   "id": "sniadanie-2",
+   "slot": "sniadanie",
+   "name": "Kasza manna na mleku WB z bananem",
+   "prep": "Mleko zagotuj, wsyp kaszę mieszając, gotuj 2–3 min. Banan i masło orzechowe na wierzch.",
+   "items": [
+    {
+     "productId": "kasza-manna",
+     "g": 80
+    },
+    {
+     "productId": "mleko-wysokobialkowe",
+     "g": 500
+    },
+    {
+     "productId": "banan",
+     "g": 120
+    },
+    {
+     "productId": "maslo-orzechowe",
+     "g": 20
+    }
+   ]
+  },
+  {
+   "id": "sniadanie-3",
+   "slot": "sniadanie",
+   "name": "Owsianka na mleku WB",
+   "prep": "Wieczorem płatki zalej zimnym mlekiem w słoiku (lodówka) albo rano mikrofala 2 min. Banan, masło orzechowe.",
+   "items": [
+    {
+     "productId": "platki-owsiane",
+     "g": 90
+    },
+    {
+     "productId": "mleko-wysokobialkowe",
+     "g": 400
+    },
+    {
+     "productId": "banan",
+     "g": 120
+    },
+    {
+     "productId": "maslo-orzechowe",
+     "g": 15
+    }
+   ]
+  },
+  {
+   "id": "sniadanie-4",
+   "slot": "sniadanie",
+   "name": "Skyr z płatkami i owocami",
+   "prep": "Bez gotowania: skyr wymieszaj z płatkami, owocami (rozmrożone w mikrofali 1 min), miodem i masłem orzechowym.",
+   "items": [
+    {
+     "productId": "skyr-naturalny",
+     "g": 400
+    },
+    {
+     "productId": "platki-owsiane",
+     "g": 80
+    },
+    {
+     "productId": "owoce-mrozone",
+     "g": 150
+    },
+    {
+     "productId": "miod",
+     "g": 15
+    },
+    {
+     "productId": "maslo-orzechowe",
+     "g": 20
+    }
+   ]
+  },
+  {
+   "id": "sniadanie-5",
+   "slot": "sniadanie",
+   "name": "Kanapki z jajkiem i szynką + jabłko",
+   "prep": "Jajka na twardo z meal prepu w plastrach na chleb, szynka, pomidor. Jabłko do tego.",
+   "items": [
+    {
+     "productId": "chleb-zytni-mieszany",
+     "g": 160
+    },
+    {
+     "productId": "jajka",
+     "g": 165
+    },
+    {
+     "productId": "szynka-drobiowa",
+     "g": 40
+    },
+    {
+     "productId": "pomidor",
+     "g": 150
+    },
+    {
+     "productId": "jablko",
+     "g": 200
+    }
+   ]
+  },
+  {
+   "id": "sniadanie-6",
+   "slot": "sniadanie",
+   "name": "Owsianka czekoladowa + skyr",
+   "prep": "Płatki + woda, mikrofala 2 min, wkrusz czekoladę i wymieszaj. Banan, masło orzechowe, obok skyr.",
+   "items": [
+    {
+     "productId": "platki-owsiane",
+     "g": 100
+    },
+    {
+     "productId": "czekolada-gorzka-70",
+     "g": 20
+    },
+    {
+     "productId": "banan",
+     "g": 120
+    },
+    {
+     "productId": "skyr-naturalny",
+     "g": 200
+    },
+    {
+     "productId": "maslo-orzechowe",
+     "g": 15
+    }
+   ]
+  },
+  {
+   "id": "sniadanie-7",
+   "slot": "sniadanie",
+   "name": "Kasza manna na mleku WB z czekoladą",
+   "prep": "Jak wariant 2, na koniec wkrusz czekoladę. Banan do środka albo obok.",
+   "items": [
+    {
+     "productId": "kasza-manna",
+     "g": 80
+    },
+    {
+     "productId": "mleko-wysokobialkowe",
+     "g": 500
+    },
+    {
+     "productId": "czekolada-gorzka-70",
+     "g": 20
+    },
+    {
+     "productId": "banan",
+     "g": 120
+    }
+   ]
+  },
+  {
+   "id": "sniadanie-8",
+   "slot": "sniadanie",
+   "name": "Wrapy z pastą jajeczną i serem",
+   "prep": "Jajka na twardo rozgnieć widelcem z solą i pieprzem, rozsmaruj na tortilli, ser, pomidor, zwiń.",
+   "items": [
+    {
+     "productId": "tortilla-wrap",
+     "g": 124
+    },
+    {
+     "productId": "jajka",
+     "g": 165
+    },
+    {
+     "productId": "ser-zolty",
+     "g": 40
+    },
+    {
+     "productId": "pomidor",
+     "g": 100
+    }
+   ]
+  },
+  {
+   "id": "sniadanie-9",
+   "slot": "sniadanie",
+   "name": "Owsianka na mleku WB z jabłkiem i cynamonem",
+   "prep": "Płatki + mleko, mikrofala 2 min, starte lub pokrojone jabłko, cynamon, masło orzechowe.",
+   "items": [
+    {
+     "productId": "platki-owsiane",
+     "g": 90
+    },
+    {
+     "productId": "mleko-wysokobialkowe",
+     "g": 400
+    },
+    {
+     "productId": "jablko",
+     "g": 200
+    },
+    {
+     "productId": "maslo-orzechowe",
+     "g": 20
+    }
+   ]
+  },
+  {
+   "id": "sniadanie-10",
+   "slot": "sniadanie",
+   "name": "Kanapki z twarogiem i miodem + banan",
+   "prep": "Twaróg rozsmaruj na chlebie, polej miodem. Banan do tego.",
+   "items": [
+    {
+     "productId": "chleb-zytni-mieszany",
+     "g": 160
+    },
+    {
+     "productId": "twarog-poltlusty",
+     "g": 200
+    },
+    {
+     "productId": "miod",
+     "g": 20
+    },
+    {
+     "productId": "banan",
+     "g": 120
+    }
+   ]
+  },
+  {
+   "id": "obiad-1",
+   "slot": "obiad",
+   "name": "Kurczak + ryż + warzywa",
+   "prep": "MP: kurczak z piekarnika + ryż + warzywa mrożone do pojemnika.",
+   "items": [
+    {
+     "productId": "piers-z-kurczaka",
+     "g": 200
+    },
+    {
+     "productId": "ryz-bialy",
+     "g": 120
+    },
+    {
+     "productId": "warzywa-mrozone-mieszanka",
+     "g": 250
+    },
+    {
+     "productId": "olej-rzepakowy",
+     "g": 3
+    }
+   ]
+  },
+  {
+   "id": "obiad-2",
+   "slot": "obiad",
+   "name": "Kurczak + pieczone ziemniaki + warzywa",
+   "prep": "MP: ziemniaki w kostce pieczone na drugiej blasze razem z kurczakiem (40 min, 200°C).",
+   "items": [
+    {
+     "productId": "piers-z-kurczaka",
+     "g": 200
+    },
+    {
+     "productId": "ziemniaki",
+     "g": 600
+    },
+    {
+     "productId": "warzywa-mrozone-mieszanka",
+     "g": 250
+    },
+    {
+     "productId": "olej-rzepakowy",
+     "g": 5
+    }
+   ]
+  },
+  {
+   "id": "obiad-3",
+   "slot": "obiad",
+   "name": "Kurczak + frytki z piekarnika",
+   "prep": "Kurczak z MP; frytki na świeżo: piekarnik/airfryer 15–20 min (bez smażenia).",
+   "items": [
+    {
+     "productId": "piers-z-kurczaka",
+     "g": 200
+    },
+    {
+     "productId": "frytki-mrozone-do-piekarnika",
+     "g": 300
+    },
+    {
+     "productId": "warzywa-mrozone-mieszanka",
+     "g": 200
+    }
+   ]
+  },
+  {
+   "id": "obiad-4",
+   "slot": "obiad",
+   "name": "Spaghetti bolognese z łopatki",
+   "prep": "MP: łopatka mielona/drobno krojona duszona w garnku + passata; makaron osobno.",
+   "items": [
+    {
+     "productId": "makaron",
+     "g": 120
+    },
+    {
+     "productId": "lopatka-wieprzowa",
+     "g": 150
+    },
+    {
+     "productId": "passata-pomidorowa",
+     "g": 200
+    }
+   ]
+  },
+  {
+   "id": "obiad-5",
+   "slot": "obiad",
+   "name": "Makaron proteinowy bolognese z łopatki",
+   "prep": "MP: jak wariant 4, ale makaron proteinowy z Lidla.",
+   "items": [
+    {
+     "productId": "makaron-proteinowy-lidl",
+     "g": 120
+    },
+    {
+     "productId": "lopatka-wieprzowa",
+     "g": 130
+    },
+    {
+     "productId": "passata-pomidorowa",
+     "g": 200
+    }
+   ]
+  },
+  {
+   "id": "obiad-6",
+   "slot": "obiad",
+   "name": "Filet z uda + ryż + warzywa (curry)",
+   "prep": "MP: udka w kostce z przyprawą curry w piekarniku 25 min + ryż.",
+   "items": [
+    {
+     "productId": "filet-z-uda-kurczaka",
+     "g": 200
+    },
+    {
+     "productId": "ryz-bialy",
+     "g": 120
+    },
+    {
+     "productId": "warzywa-mrozone-mieszanka",
+     "g": 250
+    }
+   ]
+  },
+  {
+   "id": "obiad-7",
+   "slot": "obiad",
+   "name": "Pieczona łopatka + ziemniaki",
+   "prep": "MP: łopatka w plastrach/kostce i ziemniaki na jednej blasze, 45–50 min, 190°C.",
+   "items": [
+    {
+     "productId": "lopatka-wieprzowa",
+     "g": 180
+    },
+    {
+     "productId": "ziemniaki",
+     "g": 500
+    },
+    {
+     "productId": "warzywa-mrozone-mieszanka",
+     "g": 200
+    }
+   ]
+  },
+  {
+   "id": "obiad-8",
+   "slot": "obiad",
+   "name": "Kurczak + kasza gryczana + warzywa",
+   "prep": "MP: kurczak z piekarnika + kasza ugotowana wg opakowania.",
+   "items": [
+    {
+     "productId": "piers-z-kurczaka",
+     "g": 200
+    },
+    {
+     "productId": "kasza-gryczana",
+     "g": 120
+    },
+    {
+     "productId": "warzywa-mrozone-mieszanka",
+     "g": 250
+    },
+    {
+     "productId": "olej-rzepakowy",
+     "g": 3
+    }
+   ]
+  },
+  {
+   "id": "obiad-9",
+   "slot": "obiad",
+   "name": "Chili con carne z ryżem",
+   "prep": "MP: mielone duszone w garnku + passata + fasola + kukurydza + chili/papryka 15 min; ryż osobno.",
+   "items": [
+    {
+     "productId": "mieso-mielone-wieprzowo-wolowe",
+     "g": 140
+    },
+    {
+     "productId": "fasola-czerwona-puszka",
+     "g": 120
+    },
+    {
+     "productId": "passata-pomidorowa",
+     "g": 150
+    },
+    {
+     "productId": "kukurydza-puszka",
+     "g": 80
+    },
+    {
+     "productId": "ryz-bialy",
+     "g": 80
+    }
+   ]
+  },
+  {
+   "id": "obiad-10",
+   "slot": "obiad",
+   "name": "Makaron proteinowy z kurczakiem w pomidorach",
+   "prep": "MP: kurczak w kostce duszony 10 min w passacie z ziołami + makaron proteinowy.",
+   "items": [
+    {
+     "productId": "makaron-proteinowy-lidl",
+     "g": 130
+    },
+    {
+     "productId": "piers-z-kurczaka",
+     "g": 150
+    },
+    {
+     "productId": "passata-pomidorowa",
+     "g": 200
+    },
+    {
+     "productId": "olej-rzepakowy",
+     "g": 5
+    }
+   ]
+  },
+  {
+   "id": "kolacja-1",
+   "slot": "kolacja",
+   "name": "Kanapki z twarogiem i pomidorem",
+   "prep": "Twaróg z solą i pieprzem (szczypiorek), pomidor w plastrach.",
+   "items": [
+    {
+     "productId": "chleb-zytni-mieszany",
+     "g": 160
+    },
+    {
+     "productId": "twarog-poltlusty",
+     "g": 200
+    },
+    {
+     "productId": "pomidor",
+     "g": 150
+    }
+   ]
+  },
+  {
+   "id": "kolacja-2",
+   "slot": "kolacja",
+   "name": "Kanapki z pastą jajeczną i serem",
+   "prep": "Jajka na twardo z MP rozgniecione widelcem z solą i pieprzem, plaster sera.",
+   "items": [
+    {
+     "productId": "chleb-zytni-mieszany",
+     "g": 160
+    },
+    {
+     "productId": "jajka",
+     "g": 165
+    },
+    {
+     "productId": "ser-zolty",
+     "g": 30
+    },
+    {
+     "productId": "pomidor",
+     "g": 150
+    }
+   ]
+  },
+  {
+   "id": "kolacja-3",
+   "slot": "kolacja",
+   "name": "Skyr z płatkami, bananem i czekoladą",
+   "prep": "Bez gotowania, wszystko do miski.",
+   "items": [
+    {
+     "productId": "skyr-naturalny",
+     "g": 400
+    },
+    {
+     "productId": "platki-owsiane",
+     "g": 70
+    },
+    {
+     "productId": "czekolada-gorzka-70",
+     "g": 20
+    },
+    {
+     "productId": "banan",
+     "g": 120
+    }
+   ]
+  },
+  {
+   "id": "kolacja-4",
+   "slot": "kolacja",
+   "name": "Wrapy z kurczakiem",
+   "prep": "Kurczak z MP (zimny albo 1 min w mikrofali), ser, pomidor, kukurydza, zwiń.",
+   "items": [
+    {
+     "productId": "tortilla-wrap",
+     "g": 124
+    },
+    {
+     "productId": "piers-z-kurczaka",
+     "g": 150
+    },
+    {
+     "productId": "ser-zolty",
+     "g": 20
+    },
+    {
+     "productId": "pomidor",
+     "g": 100
+    },
+    {
+     "productId": "kukurydza-puszka",
+     "g": 50
+    }
+   ]
+  },
+  {
+   "id": "kolacja-5",
+   "slot": "kolacja",
+   "name": "Kanapki z tuńczykiem i serem",
+   "prep": "Tuńczyk rozgnieciony z pieprzem na chleb, ser, pomidor.",
+   "items": [
+    {
+     "productId": "chleb-zytni-mieszany",
+     "g": 200
+    },
+    {
+     "productId": "tunczyk-w-sosie-wlasnym",
+     "g": 120
+    },
+    {
+     "productId": "ser-zolty",
+     "g": 30
+    },
+    {
+     "productId": "pomidor",
+     "g": 150
+    }
+   ]
+  },
+  {
+   "id": "kolacja-6",
+   "slot": "kolacja",
+   "name": "Ziemniaki z twarogiem",
+   "prep": "Ziemniaki ugotowane przy MP (albo 8 min w mikrofali w misce z wodą), twaróg ze szczypiorkiem.",
+   "items": [
+    {
+     "productId": "ziemniaki",
+     "g": 500
+    },
+    {
+     "productId": "twarog-poltlusty",
+     "g": 250
+    }
+   ]
+  },
+  {
+   "id": "kolacja-7",
+   "slot": "kolacja",
+   "name": "Serek wiejski z chlebem i pomidorem",
+   "prep": "Bez przygotowania.",
+   "items": [
+    {
+     "productId": "serek-wiejski",
+     "g": 400
+    },
+    {
+     "productId": "chleb-zytni-mieszany",
+     "g": 120
+    },
+    {
+     "productId": "pomidor",
+     "g": 150
+    }
+   ]
+  },
+  {
+   "id": "kolacja-8",
+   "slot": "kolacja",
+   "name": "Kanapki z szynką i serem + banan",
+   "prep": "Klasyka, 3 minuty.",
+   "items": [
+    {
+     "productId": "chleb-zytni-mieszany",
+     "g": 160
+    },
+    {
+     "productId": "szynka-drobiowa",
+     "g": 100
+    },
+    {
+     "productId": "ser-zolty",
+     "g": 40
+    },
+    {
+     "productId": "pomidor",
+     "g": 150
+    },
+    {
+     "productId": "banan",
+     "g": 120
+    }
+   ]
+  },
+  {
+   "id": "kolacja-9",
+   "slot": "kolacja",
+   "name": "Ryż z kurczakiem + jabłko",
+   "prep": "Dodatkowa, mniejsza porcja z meal prepu.",
+   "items": [
+    {
+     "productId": "ryz-bialy",
+     "g": 100
+    },
+    {
+     "productId": "piers-z-kurczaka",
+     "g": 150
+    },
+    {
+     "productId": "warzywa-mrozone-mieszanka",
+     "g": 200
+    },
+    {
+     "productId": "olej-rzepakowy",
+     "g": 3
+    },
+    {
+     "productId": "jablko",
+     "g": 200
+    }
+   ]
+  },
+  {
+   "id": "kolacja-10",
+   "slot": "kolacja",
+   "name": "Skyr z owocami + kanapka z masłem orzechowym",
+   "prep": "Skyr z rozmrożonymi owocami i miodem, 2 kromki z masłem orzechowym.",
+   "items": [
+    {
+     "productId": "skyr-naturalny",
+     "g": 400
+    },
+    {
+     "productId": "owoce-mrozone",
+     "g": 150
+    },
+    {
+     "productId": "miod",
+     "g": 15
+    },
+    {
+     "productId": "chleb-zytni-mieszany",
+     "g": 80
+    },
+    {
+     "productId": "maslo-orzechowe",
+     "g": 20
+    }
+   ]
+  },
+  {
+   "id": "potrening-1",
+   "slot": "potrening",
+   "name": "Makaron bolognese (mielone)",
+   "prep": "MP: mielone duszone w garnku + passata; makaron osobno.",
+   "items": [
+    {
+     "productId": "makaron",
+     "g": 100
+    },
+    {
+     "productId": "mieso-mielone-wieprzowo-wolowe",
+     "g": 150
+    },
+    {
+     "productId": "passata-pomidorowa",
+     "g": 200
+    }
+   ]
+  },
+  {
+   "id": "potrening-2",
+   "slot": "potrening",
+   "name": "Makaron proteinowy bolognese z łopatki",
+   "prep": "MP: jak obiad wariant 5.",
+   "items": [
+    {
+     "productId": "makaron-proteinowy-lidl",
+     "g": 110
+    },
+    {
+     "productId": "lopatka-wieprzowa",
+     "g": 120
+    },
+    {
+     "productId": "passata-pomidorowa",
+     "g": 200
+    }
+   ]
+  },
+  {
+   "id": "potrening-3",
+   "slot": "potrening",
+   "name": "Ryż z kurczakiem i warzywami",
+   "prep": "MP: jak obiad wariant 1, trochę mniejsza porcja.",
+   "items": [
+    {
+     "productId": "ryz-bialy",
+     "g": 120
+    },
+    {
+     "productId": "piers-z-kurczaka",
+     "g": 180
+    },
+    {
+     "productId": "warzywa-mrozone-mieszanka",
+     "g": 200
+    },
+    {
+     "productId": "olej-rzepakowy",
+     "g": 3
+    }
+   ]
+  },
+  {
+   "id": "potrening-4",
+   "slot": "potrening",
+   "name": "Kurczak z frytkami",
+   "prep": "Kurczak z MP; frytki na świeżo w piekarniku/airfryerze 15–20 min.",
+   "items": [
+    {
+     "productId": "piers-z-kurczaka",
+     "g": 180
+    },
+    {
+     "productId": "frytki-mrozone-do-piekarnika",
+     "g": 350
+    }
+   ]
+  },
+  {
+   "id": "potrening-5",
+   "slot": "potrening",
+   "name": "Skyr z bananem, płatkami i miodem",
+   "prep": "Bez gotowania – dobry, gdy nie ma nic w pojemnikach.",
+   "items": [
+    {
+     "productId": "skyr-naturalny",
+     "g": 400
+    },
+    {
+     "productId": "banan",
+     "g": 120
+    },
+    {
+     "productId": "platki-owsiane",
+     "g": 60
+    },
+    {
+     "productId": "miod",
+     "g": 20
+    },
+    {
+     "productId": "czekolada-gorzka-70",
+     "g": 15
+    }
+   ]
+  },
+  {
+   "id": "potrening-6",
+   "slot": "potrening",
+   "name": "Łopatka z pieczonymi ziemniakami",
+   "prep": "MP: jak obiad wariant 7.",
+   "items": [
+    {
+     "productId": "ziemniaki",
+     "g": 450
+    },
+    {
+     "productId": "lopatka-wieprzowa",
+     "g": 170
+    },
+    {
+     "productId": "warzywa-mrozone-mieszanka",
+     "g": 150
+    }
+   ]
+  },
+  {
+   "id": "potrening-7",
+   "slot": "potrening",
+   "name": "Wrapy z kurczakiem i serem",
+   "prep": "Kurczak z MP, tortilla, ser, pomidor, kukurydza.",
+   "items": [
+    {
+     "productId": "tortilla-wrap",
+     "g": 124
+    },
+    {
+     "productId": "piers-z-kurczaka",
+     "g": 180
+    },
+    {
+     "productId": "ser-zolty",
+     "g": 30
+    },
+    {
+     "productId": "pomidor",
+     "g": 100
+    },
+    {
+     "productId": "kukurydza-puszka",
+     "g": 50
+    }
+   ]
+  },
+  {
+   "id": "potrening-8",
+   "slot": "potrening",
+   "name": "Chili con carne z ryżem",
+   "prep": "MP: jak obiad wariant 9.",
+   "items": [
+    {
+     "productId": "mieso-mielone-wieprzowo-wolowe",
+     "g": 140
+    },
+    {
+     "productId": "fasola-czerwona-puszka",
+     "g": 120
+    },
+    {
+     "productId": "passata-pomidorowa",
+     "g": 150
+    },
+    {
+     "productId": "kukurydza-puszka",
+     "g": 80
+    },
+    {
+     "productId": "ryz-bialy",
+     "g": 70
+    }
+   ]
+  },
+  {
+   "id": "potrening-9",
+   "slot": "potrening",
+   "name": "Makaron proteinowy z tuńczykiem",
+   "prep": "Makaron ugotuj (10 min) albo z MP, tuńczyk i passata podgrzane razem 3 min.",
+   "items": [
+    {
+     "productId": "makaron-proteinowy-lidl",
+     "g": 120
+    },
+    {
+     "productId": "tunczyk-w-sosie-wlasnym",
+     "g": 120
+    },
+    {
+     "productId": "passata-pomidorowa",
+     "g": 200
+    },
+    {
+     "productId": "olej-rzepakowy",
+     "g": 10
+    }
+   ]
+  },
+  {
+   "id": "potrening-10",
+   "slot": "potrening",
+   "name": "Kasza gryczana z łopatką w sosie",
+   "prep": "MP: łopatka w kostce duszona w passacie 40 min + kasza.",
+   "items": [
+    {
+     "productId": "kasza-gryczana",
+     "g": 100
+    },
+    {
+     "productId": "lopatka-wieprzowa",
+     "g": 150
+    },
+    {
+     "productId": "passata-pomidorowa",
+     "g": 150
+    },
+    {
+     "productId": "warzywa-mrozone-mieszanka",
+     "g": 150
+    }
+   ]
+  }
+ ],
+ "technique": {
+  "lawa": "Łopatki ściągnięte i w dół, stopy w podłodze, pośladki na ławce. Opuść do dolnej części klatki, łokcie 45–70° od tułowia, bez odbijania. AMRAP i serie 95% z asekuracją.",
+  "dipy": "Pas z ciężarem, barki w dół (z dala od uszu). Tułów lekko w przód, zejdź pełnym zakresem (min. ramię równolegle do podłogi), bez odbicia, wypchnij do prostych rąk.",
+  "skos": "Ławka 30°, łopatki ściągnięte. Hantle do boków górnej klatki, łokcie ok. 45°, zejdź nisko do rozciągnięcia, wyciskaj w górę bez stukania hantlami.",
+  "pec": "Uchwyty na wysokości środka klatki, plecy przy oparciu. Łokcie lekko ugięte i nieruchome, łuk do środka, powoli wracaj do mocnego rozciągnięcia.",
+  "flye": "Linki z dolnych bloków, krok w przód. Lekko ugięte ręce prowadź po łuku w górę i do środka do wysokości brody (górna klatka). Powoli w dół.",
+  "modl": "Tył ramienia w całości na pulpicie. Opuść prawie do wyprostu, ugnij, ściśnij biceps na górze. Łokieć nie odrywa się od pulpitu.",
+  "bayes": "Dolny wyciąg, stoisz tyłem, krok w przód, ramię za tułowiem. Łokieć nieruchomo z tyłu, uginaj w przód, pełny wyprost na dole. Każda ręka osobno.",
+  "chin": "Podchwyt na szerokość barków, start z pełnego zwisu. Broda nad drążek, myśl o ściskaniu bicepsów, nie o plecach. Powyżej 20 powt. dociąż pasem.",
+  "inccurl": "Ławka 45–60°, plecy i głowa przy oparciu, ręce zwisają za tułowiem. Uginaj bez wysuwania łokci do przodu, pełny wyprost na dole.",
+  "hammer": "Chwyt neutralny (kciuki w górę) NA ŚRODKU rączki, ściskaj z całej siły. Uginaj do barku, łokcie przy tułowiu, powoli w dół.",
+  "highcurl": "Górny wyciąg, ramię w bok na wysokości barku. Ugnij do ucha, ramię nie opada, ściśnij biceps na końcu. Płynnie, na pompę.",
+  "strict": "Pośladki, łopatki i tył głowy przy ścianie, stopy krok od ściany. Uginaj sztangę bez odrywania niczego od ściany – zero bujania.",
+  "push": "Górny wyciąg (drążek/linki), łokcie przy bokach i nieruchomo. Prostuj do pełnego wyprostu, wracaj do ok. poziomu przedramienia.",
+  "skull": "Leżąc, sztanga łamana, wąski chwyt. Ramiona lekko pochylone w stronę głowy, opuść za czoło do rozciągnięcia, łokcie w sufit. Ból łokci → pushdown.",
+  "cgpush": "Dłonie pod barkami, ciało w jednej linii. Łokcie przy tułowiu, w dole pozwól im opaść w tył (jak skullcrusher), wypchnij się dłońmi. Powyżej 20 powt. dociąż.",
+  "kick": "Tułów prawie poziomo, ramię wzdłuż tułowia, łokieć lekko nad plecami. Prostuj rękę w tył do wyprostu, ramię nieruchomo, krótkie ściśnięcie.",
+  "ohcable": "Tyłem do wyciągu, linka za głową, łokcie wysoko przy głowie. Prostuj w przód i w górę, wracaj do mocnego rozciągnięcia tricepsa.",
+  "ohdb": "Siedząc z pionowym oparciem, jeden hantel oburącz za talerz. Opuść za głowę do rozciągnięcia, łokcie w przód i w górę, bez wyginania pleców.",
+  "pullover": "Górny wyciąg, ręce prawie proste przed sobą. Prowadź drążek po łuku do bioder, ściśnij najszerszy, wracaj do rozciągnięcia. Ruch w barkach, nie w łokciach.",
+  "kelsoT": "Ławka skośna 30–45°, leżysz na niej przodem, hantle zwisają pod barkami, ręce PROSTE. Ściągnij tylko łopatki do siebie i lekko w dół, pauza 1 s, powoli puść. Mały zakres – tak ma być. Łokcie się nie zginają.",
+  "kelsoM": "Maszyna do wiosłowania z podporą klatki, ręce PROSTE. Ściągnij tylko łopatki do siebie i w dół, pauza 1 s, powoli puść.",
+  "shrug": "Hantle po bokach, proste ręce. Barki prosto w górę do uszu, pauza 1 s, powoli w dół. Bez krążenia barkami.",
+  "lat": "Lekki pochył w przód, łokcie lekko ugięte. Unoś w bok prowadząc łokciem do wysokości barków, nie podnoś barków do uszu. Bez zarzucania.",
+  "rear": "Odwrócony pec deck lub hantle w opadzie. Ręce szeroko w bok i w tył do linii tułowia. Nie ściągaj łopatek – pracuje tył barku.",
+  "frontal": "Dwa górne bloki, klęcząc między nimi, ręce proste w górze. Bez zginania łokci prowadź bokiem w dół do bioder. Zamiennik: straight-arm pulldown.",
+  "squat": "Belt squat / hack / suwnica. Stopy na szerokość barków, zejdź co najmniej do równoległego, kolana w kierunku palców, plecy przy oparciu.",
+  "legcurl": "Leżąc, wałek tuż nad piętami, biodra przyciśnięte do ławki. Pięty do pośladków, powoli w dół do prawie prostych nóg.",
+  "abd": "Maszyna, poduszki przy zewnętrznej stronie kolan, lekki pochył w przód. Rozepchnij nogi jak najszerzej, pauza, powoli wracaj.",
+  "calf": "Pięty w powietrzu, kolana proste. Opuść maksymalnie i przytrzymaj 1–2 s w rozciągnięciu, potem w górę na palce. Bez sprężynowania.",
+  "rdl": "Kolana lekko ugięte. Biodra w tył, sztanga po udach do ok. połowy piszczeli, plecy proste. Lekko – liczy się rozciągnięcie tyłu ud.",
+  "legext": "Kolano w osi obrotu maszyny, wałek nad kostkami. Prostuj do pełnego wyprostu, ściśnij, powoli w dół.",
+  "lunge": "Hantle w rękach, długi krok, tylne kolano prawie do ziemi, tułów pionowo. Wypchnij się przednią nogą. 1 seria do zmęczenia.",
+  "crunch": "Klęcząc przodem do wyciągu, linka przy głowie. Zwijaj żebra do miednicy, biodra w miejscu, powoli wracaj do rozciągnięcia."
+ },
+ "days": [
+  {
+   "title": "PONIEDZIAŁEK – Góra A (ława)",
+   "lift": "BENCH",
+   "exercises": [
+    {
+     "name": "Biceps: uginanie hantla na modlitewniku",
+     "cat": "arm",
+     "sets": null,
+     "reps": "8–10",
+     "tech": "modl"
+    },
+    {
+     "name": "Triceps: pushdown na wyciągu",
+     "cat": "armfix",
+     "sets": null,
+     "reps": "10–12",
+     "tech": "push"
+    },
+    {
+     "name": "Pec deck (rozpiętki na maszynie)",
+     "cat": "chest",
+     "sets": null,
+     "reps": "10–15",
+     "tech": "pec"
+    },
+    {
+     "name": "Pullover na wyciągu",
+     "cat": null,
+     "sets": 3,
+     "reps": "10–15",
+     "tech": "pullover"
+    },
+    {
+     "name": "Kelso shrug z hantlami na ławce skośnej",
+     "cat": null,
+     "sets": 3,
+     "reps": "10–15",
+     "tech": "kelsoT"
+    },
+    {
+     "name": "Unoszenie hantli bokiem",
+     "cat": null,
+     "sets": 3,
+     "reps": "10–15",
+     "tech": "lat"
+    },
+    {
+     "name": "Szrugsy z hantlami",
+     "cat": null,
+     "sets": 2,
+     "reps": "10–15",
+     "tech": "shrug"
+    }
+   ]
+  },
+  {
+   "title": "WTOREK – Ramiona",
+   "lift": null,
+   "exercises": [
+    {
+     "name": "Biceps: Bayesian curl",
+     "cat": "arm",
+     "sets": null,
+     "reps": "10–12 /rękę",
+     "tech": "bayes"
+    },
+    {
+     "name": "Triceps: wyciskanie francuskie (skullcrusher)",
+     "cat": "arm",
+     "sets": null,
+     "reps": "8–10",
+     "tech": "skull"
+    }
+   ]
+  },
+  {
+   "title": "ŚRODA – Nogi + klatka",
+   "lift": null,
+   "exercises": [
+    {
+     "name": "Biceps: podciąganie podchwytem",
+     "cat": "arm",
+     "sets": null,
+     "reps": "10–20",
+     "tech": "chin"
+    },
+    {
+     "name": "Triceps: pompki wąskie",
+     "cat": "arm",
+     "sets": null,
+     "reps": "10–20",
+     "tech": "cgpush"
+    },
+    {
+     "name": "Wyciskanie hantli na skosie 30°",
+     "cat": "chest",
+     "sets": null,
+     "reps": "8–12",
+     "tech": "skos"
+    },
+    {
+     "name": "Belt squat / hack / suwnica",
+     "cat": null,
+     "sets": 2,
+     "reps": "5–10",
+     "tech": "squat"
+    },
+    {
+     "name": "Uginanie nóg leżąc",
+     "cat": null,
+     "sets": 2,
+     "reps": "10–15",
+     "tech": "legcurl"
+    },
+    {
+     "name": "Odwodzenie bioder na maszynie",
+     "cat": null,
+     "sets": 2,
+     "reps": "10–15",
+     "tech": "abd"
+    },
+    {
+     "name": "Wspięcia na palce stojąc",
+     "cat": null,
+     "sets": 4,
+     "reps": "10–15",
+     "tech": "calf"
+    }
+   ]
+  },
+  {
+   "title": "CZWARTEK – Ramiona + brzuch",
+   "lift": null,
+   "exercises": [
+    {
+     "name": "Biceps: uginanie hantli na ławce skośnej",
+     "cat": "arm",
+     "sets": null,
+     "reps": "8–10",
+     "tech": "inccurl"
+    },
+    {
+     "name": "Triceps: kickback na wyciągu",
+     "cat": "arm",
+     "sets": null,
+     "reps": "8–10 /rękę",
+     "tech": "kick"
+    },
+    {
+     "name": "Spięcia brzucha na wyciągu",
+     "cat": null,
+     "sets": 4,
+     "reps": "10–15",
+     "tech": "crunch"
+    }
+   ]
+  },
+  {
+   "title": "PIĄTEK – Góra B (dipy)",
+   "lift": "DIPS",
+   "exercises": [
+    {
+     "name": "Biceps: uginanie młotkowe",
+     "cat": "arm",
+     "sets": null,
+     "reps": "10–12",
+     "tech": "hammer"
+    },
+    {
+     "name": "Triceps: prostowanie nad głową na wyciągu",
+     "cat": "armfix",
+     "sets": null,
+     "reps": "10–12",
+     "tech": "ohcable"
+    },
+    {
+     "name": "Rozpiętki z wyciągu od dołu do góry",
+     "cat": "chest",
+     "sets": null,
+     "reps": "10–15",
+     "tech": "flye"
+    },
+    {
+     "name": "Frontal pulldown na prostych rękach",
+     "cat": null,
+     "sets": 3,
+     "reps": "10–15",
+     "tech": "frontal"
+    },
+    {
+     "name": "Kelso shrug na maszynie do wiosłowania",
+     "cat": null,
+     "sets": 3,
+     "reps": "10–15",
+     "tech": "kelsoM"
+    },
+    {
+     "name": "Unoszenie hantli bokiem",
+     "cat": null,
+     "sets": 4,
+     "reps": "10–15",
+     "tech": "lat"
+    },
+    {
+     "name": "Odwrotne rozpiętki (tył barków)",
+     "cat": null,
+     "sets": 4,
+     "reps": "10–15",
+     "tech": "rear"
+    }
+   ]
+  },
+  {
+   "title": "SOBOTA – Ramiona",
+   "lift": null,
+   "exercises": [
+    {
+     "name": "Biceps: uginanie z górnego wyciągu",
+     "cat": "arm",
+     "sets": null,
+     "reps": "15–20",
+     "tech": "highcurl"
+    },
+    {
+     "name": "Triceps: prostowanie hantla nad głową (siedząc)",
+     "cat": "arm",
+     "sets": null,
+     "reps": "8–12",
+     "tech": "ohdb"
+    }
+   ]
+  },
+  {
+   "title": "NIEDZIELA – Nogi",
+   "lift": null,
+   "exercises": [
+    {
+     "name": "Biceps: ścisłe uginanie sztangi przy ścianie",
+     "cat": "arm",
+     "sets": null,
+     "reps": "6–8",
+     "tech": "strict"
+    },
+    {
+     "name": "Triceps: kickback na wyciągu (lekko, przed ławą)",
+     "cat": "arm",
+     "sets": null,
+     "reps": "15–20 /rękę",
+     "tech": "kick"
+    },
+    {
+     "name": "Martwy ciąg rumuński (lekko)",
+     "cat": null,
+     "sets": 2,
+     "reps": "10–15",
+     "tech": "rdl"
+    },
+    {
+     "name": "Prostowanie nóg na maszynie",
+     "cat": null,
+     "sets": 3,
+     "reps": "10–15",
+     "tech": "legext"
+    },
+    {
+     "name": "Wykroki z hantlami",
+     "cat": null,
+     "sets": 1,
+     "reps": "10–15 /nogę",
+     "tech": "lunge"
+    },
+    {
+     "name": "Wspięcia na palce stojąc",
+     "cat": null,
+     "sets": 4,
+     "reps": "10–15",
+     "tech": "calf"
+    }
+   ]
+  }
+ ]
+}
