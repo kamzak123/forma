@@ -5,7 +5,7 @@ import { db, type Product } from '../db'
 import { fmt } from '../lib/calc'
 import { useProducts } from '../hooks'
 import Scanner, { lookupBarcode, resizePhoto } from '../components/Scanner'
-import { Field, NumInput, Seg, Sheet, useToast } from '../ui'
+import { Field, MacroDonut, NumInput, Seg, Sheet, useToast } from '../ui'
 
 type Draft = Partial<Product> & { isNew?: boolean }
 
@@ -41,27 +41,27 @@ export default function Products() {
 
   return (
     <>
-      <header className="topbar">
+      <header className="largetitle">
         <div><h1>Produkty</h1><p className="sub num">{list.length} w bazie · {list.filter((p) => p.fav === 1).length} ulubionych</p></div>
         <div className="flex" style={{ gap: 8 }}>
           <button className="btn btn-icon" aria-label="Dodaj ręcznie" onClick={() => setEdit({ isNew: true, source: 'wlasny', fav: 1 })}><Plus /></button>
-          <button className="btn btn-primary" onClick={() => { setStatus(null); setScan(true) }}><ScanBarcode /> Skanuj</button>
+          <button className="btn btn-accent" onClick={() => { setStatus(null); setScan(true) }}><ScanBarcode /> Skanuj</button>
         </div>
       </header>
       <div className="search"><Search /><input className="input" placeholder="Szukaj: nazwa, marka, kod" value={q} onChange={(e) => setQ(e.target.value)} /></div>
-      <div className="mt12"><Seg value={filter} onChange={setFilter} options={[{ v: 'all', label: 'Wszystkie' }, { v: 'fav', label: 'Ulubione' }, { v: 'mine', label: 'Dodane przeze mnie' }]} /></div>
-      <section className="panel mt14" aria-labelledby="h-prod">
-        <div className="panel-head"><h2 id="h-prod">Na 100 g</h2><span className="meta">kcal · białko</span></div>
+      <div className="mt12"><Seg value={filter} onChange={setFilter} options={[{ v: 'all', label: 'Wszystkie' }, { v: 'fav', label: 'Ulubione' }, { v: 'mine', label: 'Moje' }]} /></div>
+      <section className="card mt12" aria-labelledby="h-prod" style={{ paddingTop: 8, paddingBottom: 8 }}>
+        <h2 id="h-prod" className="hide">Produkty, wartości na 100 g</h2>
         {shown.length === 0 && <div className="empty">{filter === 'fav' ? 'Nie masz jeszcze ulubionych. Zeskanuj produkt, który lubisz, albo dodaj serce na liście.' : 'Nic nie pasuje do wyszukiwania.'}</div>}
         {shown.map((p, i) => (
           <motion.button key={p.id} className="row" onClick={() => setEdit(p)}
             initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: Math.min(i, 12) * 0.015 }}>
-            {p.photo ? <img className="thumb" src={p.photo} alt="" loading="lazy" /> : null}
+            <span className="pav">{p.photo ? <img src={p.photo} alt="" loading="lazy" /> : <MacroDonut p={p.p} c={p.c} f={p.f} />}</span>
             <div className="grow">
               <div className="title">{p.name}{p.fav === 1 && <Heart className="inline-heart" aria-label="ulubiony" />}</div>
-              <div className="line2">{[p.brand, p.verify ? 'sprawdź z etykietą' : null].filter(Boolean).join(' · ') || `W ${fmt(p.c, 1)} · T ${fmt(p.f, 1)}`}</div>
+              <div className="line2">{[p.brand, p.verify ? 'sprawdź z etykietą' : null].filter(Boolean).join(' · ') || 'na 100 g'}</div>
             </div>
-            <div className="end num"><div style={{ fontWeight: 600 }}>{fmt(p.kcal)}<span className="unit">kcal</span></div><div className="line2">B {fmt(p.p, 1)} g</div></div>
+            <div className="end num"><div style={{ fontWeight: 800, fontSize: 16 }}>{fmt(p.kcal)}<span className="unit">kcal</span></div><div className="line2" style={{ color: 'var(--protein)', fontWeight: 700 }}>{fmt(p.p, 1)} g B</div></div>
             <ChevronRight className="chev" />
           </motion.button>
         ))}
@@ -95,7 +95,7 @@ function ProductEditor({ draft, note, onClose }: { draft: Draft | null; note: st
       action={cur && !cur.isNew ? (
         <button className="btn btn-icon" aria-label={cur.fav === 1 ? 'Usuń z ulubionych' : 'Dodaj do ulubionych'}
           onClick={async () => { const fav = cur.fav === 1 ? 0 : 1; set({ fav }); await db.products.update(cur.id!, { fav }) }}>
-          <Heart style={{ fill: cur.fav === 1 ? '#fff' : 'none' }} /></button>) : undefined}>
+          <Heart style={{ fill: cur.fav === 1 ? 'var(--protein)' : 'none', color: cur.fav === 1 ? 'var(--protein)' : undefined }} /></button>) : undefined}>
       {cur && (
         <>
           {note && <p className="pill pill-warn" style={{ height: 'auto', padding: '8px 12px', borderRadius: 12, whiteSpace: 'normal', display: 'block' }}>{note}</p>}

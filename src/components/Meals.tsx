@@ -1,43 +1,56 @@
 import { AnimatePresence, motion } from 'motion/react'
-import { ChevronRight, Pencil, Plus, Trash2 } from 'lucide-react'
+import { Pencil, Plus, Trash2 } from 'lucide-react'
 import { useState } from 'react'
 import { db, SLOTS, today, type Meal, type Product, type Slot } from '../db'
 import { fmt, fromProduct, mealMacro, r0, scale, type Macro } from '../lib/calc'
 import { logMeal, useProducts } from '../hooks'
-import { NumInput, Seg, Sheet, useToast } from '../ui'
+import { MacroBar, NumInput, Seg, Sheet, useToast } from '../ui'
 
 export function MacroLine({ m }: { m: Macro }) {
-  return <>{fmt(m.kcal)} kcal · B {fmt(m.p)} · W {fmt(m.c)} · T {fmt(m.f)}</>
+  return <>{fmt(m.kcal)} kcal · {fmt(m.p)} B · {fmt(m.c)} W · {fmt(m.f)} T</>
 }
 
 export function MacroStrip({ m }: { m: Macro }) {
+  const cells = [['kcal', m.kcal, '#fff', ''], ['Białko', m.p, 'var(--protein)', 'g'], ['Węgle', m.c, 'var(--carbs)', 'g'], ['Tłuszcz', m.f, 'var(--fat)', 'g']] as const
   return (
-    <div className="macros">
-      <div><div className="v">{fmt(m.kcal)}</div><div className="l">kcal</div></div>
-      <div><div className="v">{fmt(m.p)} g</div><div className="l">Białko</div></div>
-      <div><div className="v">{fmt(m.c)} g</div><div className="l">Węglowodany</div></div>
-      <div><div className="v">{fmt(m.f)} g</div><div className="l">Tłuszcz</div></div>
+    <div className="grid4">
+      {cells.map(([l, v, c, u]) => (
+        <div key={l} className="inset" style={{ padding: '12px 10px' }}>
+          <div className="kpi" style={{ fontSize: 22, color: c }}>{fmt(v)}<span className="unit">{u}</span></div>
+          <div className="faint" style={{ fontSize: 12, fontWeight: 600, marginTop: 3 }}>{l}</div>
+        </div>
+      ))}
     </div>
   )
 }
 
-/** List of variants for a slot. `ranked` puts the best fit first and tags it. */
+/** Variant cards. `bestTag` marks the first one as the best fit for the rest of the day. */
 export function MealList({ items, onPick, bestTag }: {
   items: { meal: Meal; mac: Macro }[]; onPick: (m: Meal) => void; bestTag?: boolean
 }) {
   return (
-    <div>
-      {items.map(({ meal, mac }, i) => (
-        <motion.button key={meal.id} className="row" onClick={() => onPick(meal)}
-          initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: Math.min(i, 10) * 0.025, duration: 0.3 }}>
-          <div className="grow">
-            <div className="title">{meal.name}</div>
-            <div className="line2"><MacroLine m={mac} /></div>
-          </div>
-          {bestTag && i === 0 && <span className="pill pill-pos">Najlepiej pasuje</span>}
-          <ChevronRight className="chev" />
-        </motion.button>
-      ))}
+    <div className="meal-grid">
+      {items.map(({ meal, mac }, i) => {
+        const pShare = (mac.p * 4) / Math.max(1, mac.kcal)
+        return (
+          <motion.button key={meal.id} className="meal-card" onClick={() => onPick(meal)}
+            initial={{ opacity: 0, y: 12, scale: 0.98 }} animate={{ opacity: 1, y: 0, scale: 1 }}
+            transition={{ delay: Math.min(i, 10) * 0.03, duration: 0.45, ease: [0.23, 1, 0.32, 1] }}
+            style={{ background: `radial-gradient(120% 80% at 100% 0%, rgba(${pShare > 0.3 ? '255,90,110' : '78,168,255'},0.16), transparent 60%), var(--surface)` }}>
+            <div className="c">
+              <div className="between" style={{ alignItems: 'flex-start' }}>
+                <div className="kc">{fmt(mac.kcal)}<small>kcal</small></div>
+                {bestTag && i === 0 && <span className="pill pill-kcal">Pasuje</span>}
+              </div>
+              <div className="nm">{meal.name}</div>
+              <div className="mm">
+                <span style={{ color: 'var(--protein)' }}>{fmt(mac.p)} B</span><span>{fmt(mac.c)} W</span><span>{fmt(mac.f)} T</span>
+              </div>
+              <MacroBar p={mac.p} c={mac.c} f={mac.f} />
+            </div>
+          </motion.button>
+        )
+      })}
     </div>
   )
 }
@@ -55,7 +68,7 @@ export function MealDetail({ meal, onClose, onEdit, defaultSlot }: {
       action={meal && onEdit ? <button className="btn btn-icon" aria-label="Edytuj" onClick={() => onEdit(meal)}><Pencil /></button> : undefined}>
       {meal && mac && (
         <>
-          <div className="panel-in"><MacroStrip m={mac} /></div>
+          <MacroStrip m={mac} />
           <div className="mt16">
             <div className="between"><span className="label">Porcja</span><span className="num" style={{ fontWeight: 600 }}>{pct}%</span></div>
             <input type="range" min={50} max={150} step={5} value={pct} onChange={(e) => setPct(+e.target.value)}
@@ -74,9 +87,9 @@ export function MealDetail({ meal, onClose, onEdit, defaultSlot }: {
               )
             })}
           </div>
-          <p className="tech mt16">{meal.prep}</p>
+          <div className="inset mt16"><div className="label">Przygotowanie</div><p className="tech mt8">{meal.prep}</p></div>
           <p className="faint small mt8">Gramy: ryż, makaron i kasza suche, mięso surowe.</p>
-          <button className="btn btn-primary btn-block mt20" onClick={async () => {
+          <button className="btn btn-accent btn-block mt20" onClick={async () => {
             await logMeal(today(), defaultSlot ?? meal.slot, meal.name, mac, k, meal.id, pct !== 100 ? `${pct}% porcji` : undefined)
             toast(`Dodano: ${meal.name}`)
             setPct(100); onClose()
@@ -106,7 +119,7 @@ export function MealEditor({ meal, open, onClose }: { meal: Meal | null; open: b
         <div><span className="label">Posiłek</span>
           <div className="mt8"><Seg value={cur.slot} onChange={(v) => set({ slot: v })} options={SLOTS.map((s) => ({ v: s.id, label: s.short }))} /></div></div>
       </div>
-      <div className="panel-in mt16"><MacroStrip m={mac} /></div>
+      <div className="mt16"><MacroStrip m={mac} /></div>
       <div className="mt16">
         <AnimatePresence initial={false}>
           {cur.items.map((it, i) => (

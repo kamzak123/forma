@@ -1,4 +1,4 @@
-import { ChevronRight, Download, Upload } from 'lucide-react'
+import { Calculator, ChevronRight, Database, Disc3, Download, Flame, Scale, TrendingUp, Upload } from 'lucide-react'
 import { useLiveQuery } from 'dexie-react-hooks'
 import { lazy, Suspense, useEffect, useState } from 'react'
 import { db, exportBackup, importBackup, isoDate, saveSettings, useSettings, type Settings } from '../db'
@@ -10,12 +10,12 @@ import { Field, NumInput, Num, Seg, Sheet, useToast } from '../ui'
 const Barbell3D = lazy(() => import('../components/Barbell3D'))
 
 const TOOLS = [
-  { id: 'waga', title: 'Waga', sub: 'Wykres, średnie tygodniowe, korekta kalorii' },
-  { id: 'cele', title: 'Zapotrzebowanie i cele', sub: 'Mifflin-St Jeor, Katch-McArdle, makro' },
-  { id: 'talerze', title: 'Talerze na sztangę', sub: 'Ile założyć na stronę, w 3D' },
-  { id: '1rm', title: 'Maks na 1 powtórzenie', sub: 'Epley, Brzycki, Lombardi i tabela %' },
-  { id: '531', title: 'Kalkulator 5/3/1', sub: 'Ciężary na cały cykl dla dowolnego boju' },
-  { id: 'dane', title: 'Kopia zapasowa', sub: 'Eksport i import wszystkich danych' },
+  { id: 'waga', title: 'Waga', sub: 'Wykres, średnie tygodniowe, korekta kalorii', icon: Scale, color: '#4ea8ff' },
+  { id: 'cele', title: 'Zapotrzebowanie i cele', sub: 'Mifflin-St Jeor, Katch-McArdle, makro', icon: Flame, color: '#ff5a6e' },
+  { id: 'talerze', title: 'Talerze na sztangę', sub: 'Ile założyć na stronę, w 3D', icon: Disc3, color: '#c6f24e' },
+  { id: '1rm', title: 'Maks na 1 powtórzenie', sub: 'Epley, Brzycki, Lombardi i tabela %', icon: TrendingUp, color: '#ffb23f' },
+  { id: '531', title: 'Kalkulator 5/3/1', sub: 'Ciężary na cały cykl dla dowolnego boju', icon: Calculator, color: '#b48cff' },
+  { id: 'dane', title: 'Kopia zapasowa', sub: 'Eksport i import wszystkich danych', icon: Database, color: '#a1a1a8' },
 ] as const
 type ToolId = (typeof TOOLS)[number]['id']
 
@@ -25,11 +25,12 @@ export default function Tools({ open: initial }: { open?: string }) {
   const t = TOOLS.find((x) => x.id === open)
   return (
     <>
-      <header className="topbar"><div><h1>Narzędzia</h1><p className="sub">Kalkulatory, waga i twoje dane</p></div></header>
-      <section className="panel" aria-labelledby="h-tools">
+      <header className="largetitle"><div><h1>Narzędzia</h1><p className="sub">Kalkulatory, waga i twoje dane</p></div></header>
+      <section className="card" aria-labelledby="h-tools" style={{ paddingTop: 6, paddingBottom: 6 }}>
         <h2 id="h-tools" className="hide">Narzędzia</h2>
         {TOOLS.map((x) => (
           <button key={x.id} className="row" onClick={() => setOpen(x.id)}>
+            <span className="pav" style={{ background: `${x.color}22`, color: x.color, width: 40, height: 40, borderRadius: 12 }}><x.icon size={20} strokeWidth={2.2} /></span>
             <div className="grow"><div className="title">{x.title}</div><div className="line2">{x.sub}</div></div>
             <ChevronRight className="chev" />
           </button>
@@ -80,24 +81,24 @@ function WeightTool() {
   return (
     <>
       <div className="grid2">
-        <div className="panel-in"><div className="label">Średnia z tygodnia</div><div className="kpi mt8">{last ? <><Num value={last.avg} d={2} /><span className="unit">kg</span></> : '—'}</div></div>
-        <div className="panel-in"><div className="label">Zmiana od poprzedniego tygodnia</div>
+        <div className="inset"><div className="label">Średnia z tygodnia</div><div className="kpi mt8">{last ? <><Num value={last.avg} d={2} /><span className="unit">kg</span></> : '—'}</div></div>
+        <div className="inset"><div className="label">Zmiana od poprzedniego tygodnia</div>
           <div className="kpi mt8">{last?.delta != null ? <>{last.delta > 0 ? '+' : ''}{fmt(last.delta, 2)}<span className="unit">kg</span></> : <span className="faint">—</span>}</div></div>
       </div>
-      {advice && <p className={`pill ${advice.tone === 'ok' ? 'pill-pos' : 'pill-warn'} mt12`} style={{ height: 30, padding: '0 14px', fontSize: 14 }}>{advice.text}</p>}
+      {advice && <p className={`pill ${advice.tone === 'ok' ? 'pill-kcal' : 'pill-warn'} mt12`} style={{ height: 30, padding: '0 14px', fontSize: 14 }}>{advice.text}</p>}
       <p className="faint small mt8">Na masie celuj w +0,25–0,5 kg na tydzień. Pierwszy tydzień po redukcji może skoczyć o 1–2 kg przez wodę – nie zmieniaj jeszcze kalorii.</p>
       {pts.length >= 2 ? (
         <svg viewBox={`0 0 ${W} ${H}`} className="mt16" style={{ width: '100%', height: 'auto' }} role="img" aria-label="Wykres wagi z ostatnich 8 tygodni">
           {ticks.map((t) => <g key={t}><line x1={P.l} x2={W - P.r} y1={y(t)} y2={y(t)} stroke="#2b2b2b" strokeDasharray="2 4" />
             <text x={P.l - 6} y={y(t) + 4} textAnchor="end" fontSize="10" fill="#949494" className="num">{fmt(t, 1)}</text></g>)}
           {pts.map((p) => <circle key={p.date} cx={x(p.date)} cy={y(p.kg)} r={2.4} fill="#6b6b6b" />)}
-          {avgPts.length > 1 && <polyline points={avgPts.map((p) => `${x(p.d)},${y(p.kg)}`).join(' ')} fill="none" stroke="var(--accent)" strokeWidth={2} />}
-          {avgPts.map((p) => <circle key={p.d} cx={x(p.d)} cy={y(p.kg)} r={3.2} fill="var(--accent)" />)}
+          {avgPts.length > 1 && <polyline points={avgPts.map((p) => `${x(p.d)},${y(p.kg)}`).join(' ')} fill="none" stroke="var(--kcal)" strokeWidth={2} />}
+          {avgPts.map((p) => <circle key={p.d} cx={x(p.d)} cy={y(p.kg)} r={3.2} fill="var(--kcal)" />)}
           <text x={P.l} y={H - 4} fontSize="10" fill="#949494">{pts[0].date.slice(5).split('-').reverse().join('.')}</text>
           <text x={W - P.r} y={H - 4} fontSize="10" fill="#949494" textAnchor="end">{pts.at(-1)!.date.slice(5).split('-').reverse().join('.')}</text>
         </svg>
       ) : <div className="empty mt16">Wpisuj wagę codziennie na ekranie Dziś. Wykres pojawi się po dwóch pomiarach.</div>}
-      {pts.length >= 2 && <div className="flex small faint mt8" style={{ gap: 16 }}><span className="flex" style={{ gap: 6 }}><i className="dot-l" style={{ background: '#6b6b6b' }} />Pomiar</span><span className="flex" style={{ gap: 6 }}><i className="dot-l" style={{ background: 'var(--accent)' }} />Średnia tygodnia</span></div>}
+      {pts.length >= 2 && <div className="flex small faint mt8" style={{ gap: 16 }}><span className="flex" style={{ gap: 6 }}><i className="dot-l" style={{ background: '#6b6b6b' }} />Pomiar</span><span className="flex" style={{ gap: 6 }}><i className="dot-l" style={{ background: 'var(--kcal)' }} />Średnia tygodnia</span></div>}
       {withDelta.length > 0 && (
         <div className="mt16">
           {[...withDelta].reverse().slice(0, 8).map((r) => (
@@ -140,31 +141,31 @@ function GoalsTool() {
         </select>
       </Field></div>
       <div className="grid2 mt12">
-        <div className="panel-in"><div className="label">Przemiana podstawowa</div><div className="kpi mt8"><Num value={mif} /><span className="unit">kcal</span></div><div className="faint small">Mifflin-St Jeor</div></div>
-        <div className="panel-in"><div className="label">Utrzymanie (TDEE)</div><div className="kpi mt8"><Num value={tdee} /><span className="unit">kcal</span></div><div className="faint small">BMR × aktywność</div></div>
+        <div className="inset"><div className="label">Przemiana podstawowa</div><div className="kpi mt8"><Num value={mif} /><span className="unit">kcal</span></div><div className="faint small">Mifflin-St Jeor</div></div>
+        <div className="inset"><div className="label">Utrzymanie (TDEE)</div><div className="kpi mt8"><Num value={tdee} /><span className="unit">kcal</span></div><div className="faint small">BMR × aktywność</div></div>
       </div>
       <div className="flex mt12" style={{ alignItems: 'end' }}>
         <div style={{ width: 120 }}><Field label="Tłuszcz ciała"><NumInput value={bf} suffix="%" onChange={setBf} /></Field></div>
         <p className="small muted" style={{ paddingBottom: 12 }}>Katch-McArdle: {katch ? <b className="num" style={{ color: '#fff' }}>{fmt(katch)} kcal</b> : '—'} BMR{katch ? `, TDEE ${fmt(katch * s.activity)} kcal` : ''}</p>
       </div>
 
-      <p className="section-title" style={{ margin: '24px 0 10px' }}>Cel</p>
+      <p className="label" style={{ margin: '24px 0 10px' }}>Cel</p>
       <Seg value={s.goal} onChange={(v) => set({ goal: v })} options={Object.entries(GOALS).map(([k, g]) => ({ v: k as Settings['goal'], label: g.label }))} />
       <div className="between mt12">
         <p className="small muted">{goal.note}. Propozycja: <b className="num" style={{ color: '#fff' }}>{fmt(suggested)} kcal</b></p>
         <button className="btn" onClick={() => { set({ kcal: suggested }); toast(`Cel: ${fmt(suggested)} kcal`) }}>Ustaw</button>
       </div>
 
-      <p className="section-title" style={{ margin: '24px 0 10px' }}>Twój cel dzienny</p>
+      <p className="label" style={{ margin: '24px 0 10px' }}>Twój cel dzienny</p>
       <div className="grid3">
         <Field label="Kalorie"><NumInput value={s.kcal} suffix="kcal" onChange={(v) => v && set({ kcal: v })} /></Field>
         <Field label="Białko"><NumInput value={s.protein} suffix="g" onChange={(v) => v && set({ protein: v })} /></Field>
         <Field label="Tłuszcz"><NumInput value={s.fat} suffix="g" onChange={(v) => v && set({ fat: v })} /></Field>
       </div>
-      <div className="panel-in mt12">
+      <div className="inset mt12">
         <div className="between"><span className="muted small">Węglowodany (reszta kalorii)</span><b className="num">{fmt(carbs)} g</b></div>
         <div className="split mt12" aria-hidden>
-          <i style={{ flex: s.protein * 4, background: 'var(--accent)' }} /><i style={{ flex: carbs * 4, background: 'var(--chart-2)' }} /><i style={{ flex: s.fat * 9, background: 'var(--chart-3)' }} />
+          <i style={{ flex: s.protein * 4, background: 'var(--protein)' }} /><i style={{ flex: carbs * 4, background: 'var(--carbs)' }} /><i style={{ flex: s.fat * 9, background: 'var(--fat)' }} />
         </div>
         <div className="flex small faint mt8 wrap" style={{ gap: 14 }}>
           <span>Białko {fmt((s.protein * 400) / s.kcal)}%</span><span>Węgle {fmt((carbs * 400) / s.kcal)}%</span><span>Tłuszcz {fmt((s.fat * 900) / s.kcal)}%</span>
@@ -190,7 +191,7 @@ function PlatesTool() {
         <Field label="Gryf"><NumInput value={s.bar} suffix="kg" onChange={(v) => v && saveSettings({ bar: v })} /></Field>
       </div>
       <div className="chips mt12">{[-5, -2.5, 2.5, 5].map((d) => <button key={d} className="chip" onClick={() => setKg(Math.max(s.bar, total + d))}>{d > 0 ? '+' : '−'}{fmtKg(Math.abs(d))}</button>)}</div>
-      <div className="panel-in mt16">
+      <div className="inset mt16">
         <div className="label">Na każdą stronę</div>
         <div className="kpi mt8" style={{ fontSize: 22 }}>{plates.length ? plates.map(fmtKg).join(' + ') : 'Pusty gryf'}</div>
         <p className="small muted mt8 num">Na sztandze: {fmtKg(loaded)} kg{rest > 0 ? ` · brakuje ${fmtKg(rest * 2)} kg (nie da się ułożyć z talerzy do 1,25 kg)` : ''}</p>
@@ -212,7 +213,7 @@ function OneRmTool() {
       </div>
       {r && (
         <>
-          <div className="panel-in mt16">
+          <div className="inset mt16">
             <div className="label">Szacowany maks (średnia 3 wzorów)</div>
             <div className="kpi accent mt8" style={{ fontSize: 34 }}><Num value={r.avg} d={1} /><span className="unit">kg</span></div>
             <div className="flex small faint mt8 wrap num" style={{ gap: 14 }}><span>Epley {fmt(r.epley, 1)}</span><span>Brzycki {fmt(r.brzycki, 1)}</span><span>Lombardi {fmt(r.lombardi, 1)}</span></div>
@@ -248,7 +249,7 @@ function WendlerTool() {
       <Seg value={mode} onChange={setMode} options={[{ v: 'sztanga', label: 'Sztanga' }, { v: 'dipy', label: 'Dipy / podciąganie' }]} />
       <div className="grid2 mt12">
         <Field label={mode === 'sztanga' ? 'Maks (1RM)' : 'Maks doczepione'}><NumInput value={max} suffix="kg" onChange={setMax} /></Field>
-        <div className="panel-in"><div className="label">Training Max</div><div className="kpi mt8 num">{fmtKg(tm)}<span className="unit">kg</span></div></div>
+        <div className="inset"><div className="label">Training Max</div><div className="kpi mt8 num">{fmtKg(tm)}<span className="unit">kg</span></div></div>
       </div>
       {mode === 'dipy' && <p className="faint small mt8">Liczone od masy ciała ({fmtKg(s.weight)} kg) + obciążenia; wynik to ciężar do doczepienia.</p>}
       {WEEKS.map((wk, i) => (
@@ -256,7 +257,7 @@ function WendlerTool() {
           <div className="between"><b style={{ fontWeight: 600 }}>{wk.name}</b><span className="faint small">RIR {wk.rir}</span></div>
           <div className="wk mt8">
             {wk.scheme.map((sc) => (
-              <div key={sc.pct} className="panel-in" style={{ padding: 12 }}>
+              <div key={sc.pct} className="inset" style={{ padding: 12 }}>
                 <div className="faint small num">{sc.pct}% × {sc.reps}</div>
                 <div className="num mt8" style={{ fontWeight: 600 }}>{w(sc.pct, i >= 3 ? tm + s.increment : tm)}</div>
               </div>

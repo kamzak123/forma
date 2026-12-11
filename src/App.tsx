@@ -1,8 +1,9 @@
 import { AnimatePresence, motion } from 'motion/react'
-import { Dumbbell, Home, Package, Calculator, UtensilsCrossed } from 'lucide-react'
+import { Dumbbell, LayoutGrid, Package, Sun, UtensilsCrossed } from 'lucide-react'
 import { lazy, Suspense, useEffect, useState } from 'react'
 import { useLiveQuery } from 'dexie-react-hooks'
 import { db, saveSettings } from './db'
+import { haptic, spring } from './ui'
 import Today from './screens/Today'
 import Menu from './screens/Menu'
 import Products from './screens/Products'
@@ -12,12 +13,13 @@ import Tools from './screens/Tools'
 const Barbell3D = lazy(() => import('./components/Barbell3D'))
 
 const TABS = [
-  { id: 'dzis', label: 'Dziś', icon: Home },
+  { id: 'dzis', label: 'Dziś', icon: Sun },
   { id: 'menu', label: 'Menu', icon: UtensilsCrossed },
-  { id: 'produkty', label: 'Produkty', icon: Package },
   { id: 'trening', label: 'Trening', icon: Dumbbell },
-  { id: 'wiecej', label: 'Narzędzia', icon: Calculator },
+  { id: 'produkty', label: 'Produkty', icon: Package },
+  { id: 'wiecej', label: 'Narzędzia', icon: LayoutGrid },
 ] as const
+const ORDER: string[] = TABS.map((t) => t.id)
 
 function readHash() {
   const h = location.hash.replace('#', '')
@@ -27,10 +29,17 @@ function readHash() {
 
 export default function App() {
   const [{ tab, sub }, setRoute] = useState(readHash)
+  const [dir, setDir] = useState(0)
   const kv = useLiveQuery(() => db.kv.get('settings').then((v) => (v?.value as { introSeen?: boolean } | undefined) ?? null), [])
   const showIntro = !location.search.includes('skipintro') && (kv === null || (kv !== undefined && !kv.introSeen))
   useEffect(() => {
-    const on = () => setRoute(readHash())
+    const on = () => {
+      const next = readHash()
+      setRoute((prev) => {
+        setDir(Math.sign(ORDER.indexOf(next.tab) - ORDER.indexOf(prev.tab)))
+        return next
+      })
+    }
     window.addEventListener('hashchange', on)
     return () => window.removeEventListener('hashchange', on)
   }, [])
@@ -38,30 +47,36 @@ export default function App() {
 
   return (
     <div className="app">
-      <nav className="nav" aria-label="Główna nawigacja">
-        <div className="nav-inner">
-          <div className="brand"><Logo /> Forma</div>
-          {TABS.map(({ id, label, icon: Icon }) => (
-            <motion.button key={id} aria-current={tab === id ? 'page' : undefined} onClick={() => go(id)} whileTap={{ scale: 0.9 }}>
-              {tab === id && <motion.i className="dot" layoutId="nav-dot" />}
-              <Icon />
-              <span>{label}</span>
-            </motion.button>
-          ))}
-        </div>
+      <div className="ambient" aria-hidden style={{ opacity: tab === 'dzis' ? 1 : 0.45, transition: 'opacity .6s' }} />
+      <div className="stage">
+        <main className="main">
+          <AnimatePresence mode="popLayout" initial={false} custom={dir}>
+            <motion.div key={tab} custom={dir}
+              variants={{
+                in: (d: number) => ({ opacity: 0, x: d * 28 }),
+                on: { opacity: 1, x: 0 },
+                out: (d: number) => ({ opacity: 0, x: d * -28 }),
+              }}
+              initial="in" animate="on" exit="out" transition={{ ...spring, duration: 0.35 }}>
+              {tab === 'dzis' && <Today go={go} />}
+              {tab === 'menu' && <Menu />}
+              {tab === 'produkty' && <Products />}
+              {tab === 'trening' && <Training />}
+              {tab === 'wiecej' && <Tools open={sub} />}
+            </motion.div>
+          </AnimatePresence>
+        </main>
+      </div>
+      <nav className="tabbar" aria-label="Główna nawigacja">
+        {TABS.map(({ id, label, icon: Icon }) => (
+          <button key={id} className="tab" aria-current={tab === id ? 'page' : undefined}
+            onClick={() => { if (tab !== id) { haptic(); go(id) } }}>
+            {tab === id && <motion.i className="tab-bg" layoutId="tab-bg" transition={{ type: 'spring', bounce: 0.18, duration: 0.45 }} />}
+            <Icon />
+            <span>{label}</span>
+          </button>
+        ))}
       </nav>
-      <main className="main">
-        <AnimatePresence mode="wait" initial={false}>
-          <motion.div key={tab} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -4 }}
-            transition={{ duration: 0.2, ease: [0.2, 0.8, 0.2, 1] }}>
-            {tab === 'dzis' && <Today go={go} />}
-            {tab === 'menu' && <Menu />}
-            {tab === 'produkty' && <Products />}
-            {tab === 'trening' && <Training />}
-            {tab === 'wiecej' && <Tools open={sub} />}
-          </motion.div>
-        </AnimatePresence>
-      </main>
       <AnimatePresence>{showIntro && <Intro onDone={() => saveSettings({ introSeen: true })} />}</AnimatePresence>
     </div>
   )
@@ -85,21 +100,23 @@ function Intro({ onDone }: { onDone: () => void }) {
     const ids = seq.map((p, i) => setTimeout(() => setPlates(p), 500 + i * 650))
     return () => ids.forEach(clearTimeout)
   }, [])
+  const rise = (d: number) => ({
+    initial: { opacity: 0, y: 18, filter: 'blur(6px)' },
+    animate: { opacity: 1, y: 0, filter: 'blur(0px)' },
+    transition: { delay: d, duration: 0.7, ease: [0.23, 1, 0.32, 1] as const },
+  })
   return (
-    <motion.div className="intro" initial={{ opacity: 1 }} exit={{ opacity: 0, scale: 1.04 }} transition={{ duration: 0.5, ease: [0.2, 0.8, 0.2, 1] }}>
+    <motion.div className="intro" initial={{ opacity: 1 }} exit={{ opacity: 0, scale: 1.06, filter: 'blur(10px)' }} transition={{ duration: 0.55, ease: [0.23, 1, 0.32, 1] }}>
       <div className="intro-stage">
         <Suspense fallback={null}><Barbell3D plates={plates} height="100%" hero /></Suspense>
       </div>
       <div className="intro-copy">
-        <motion.h1 initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2, duration: 0.6 }}>Forma</motion.h1>
-        <motion.p initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.35, duration: 0.6 }}>
-          Twoja dieta na masę, 40 gotowych posiłków, plan 5/3/1 i kalkulatory w jednym miejscu.
-        </motion.p>
-        <motion.button className="btn btn-primary btn-block" onClick={onDone}
-          initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.5, duration: 0.6 }} whileTap={{ scale: 0.97 }}>
+        <motion.h1 {...rise(0.2)}>Forma</motion.h1>
+        <motion.p {...rise(0.35)}>Dieta na masę z 40 gotowymi posiłkami, plan 5/3/1 i kalkulatory. Wszystko zostaje na twoim telefonie.</motion.p>
+        <motion.button className="btn btn-accent btn-block" onClick={() => { haptic(); onDone() }} {...rise(0.5)} whileTap={{ scale: 0.96 }}>
           Zaczynamy
         </motion.button>
-        <p className="faint small" style={{ textAlign: 'center' }}>Na iPhonie: Udostępnij → Do ekranu początkowego</p>
+        <motion.p className="faint" style={{ textAlign: 'center', fontSize: 13 }} {...rise(0.6)}>Na iPhonie: Udostępnij, potem „Do ekranu początkowego”</motion.p>
       </div>
     </motion.div>
   )

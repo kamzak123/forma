@@ -1,14 +1,14 @@
 import { AnimatePresence, motion } from 'motion/react'
-import { ChevronRight, Dumbbell, Plus, Search, Trash2 } from 'lucide-react'
+import { Check, ChevronRight, Dumbbell, Plus, Scale, Search, Trash2 } from 'lucide-react'
 import { useLiveQuery } from 'dexie-react-hooks'
 import { useState } from 'react'
 import { db, SLOTS, saveSettings, today, useSettings, type LogEntry, type Meal, type Slot } from '../db'
 import { fmt, fmtKg, fromProduct, planForDay, targets, ZERO } from '../lib/calc'
 import { logMeal, rankMeals, useDayLog, useMeals, useProducts } from '../hooks'
 import { MealDetail, MealList } from '../components/Meals'
-import { Bar, NumInput, Num, Ring, Sheet, useToast } from '../ui'
+import { MacroDonut, Meter, NumInput, Num, Rings, Sheet, haptic, useToast } from '../ui'
 
-const DAYNAMES = ['niedziela', 'poniedziałek', 'wtorek', 'środa', 'czwartek', 'piątek', 'sobota']
+const DAYNAMES = ['Niedziela', 'Poniedziałek', 'Wtorek', 'Środa', 'Czwartek', 'Piątek', 'Sobota']
 const MONTHS = ['stycznia', 'lutego', 'marca', 'kwietnia', 'maja', 'czerwca', 'lipca', 'sierpnia', 'września', 'października', 'listopada', 'grudnia']
 
 export default function Today({ go }: { go: (tab: string) => void }) {
@@ -22,111 +22,138 @@ export default function Today({ go }: { go: (tab: string) => void }) {
   const rem = { kcal: tg.kcal - Math.round(total.kcal), p: tg.p - Math.round(total.p), c: tg.c - Math.round(total.c), f: tg.f - Math.round(total.f) }
   const openSlots = SLOTS.filter((x) => bySlot(x.id).length === 0)
   const [pickSlot, setPickSlot] = useState<Slot | null>(null)
-  const [detail, setDetail] = useState<Meal | null>(null)
+  const [detail, setDetail] = useState<{ meal: Meal; slot: Slot } | null>(null)
   const [quick, setQuick] = useState<Slot | null>(null)
   const [entry, setEntry] = useState<LogEntry | null>(null)
   const weight = useLiveQuery(() => db.weights.get(date), [date])
   const lastW = useLiveQuery(() => db.weights.orderBy('date').last(), [])
   const toast = useToast()
-  const narrow = typeof window !== 'undefined' && window.innerWidth < 440
+  const narrow = typeof window !== 'undefined' && window.innerWidth < 400
 
   const dayIdx = (now.getDay() + 6) % 7
   const plan = planForDay(dayIdx, s)
   const top = plan.rows.filter((r) => r.main && !r.key.endsWith('fsl')).at(-1)
+  const rank = (sl: Slot) => rankMeals(meals.filter((m) => m.slot === sl), map, rem, Math.max(1, openSlots.length))
 
-  let finding: string
-  if (total.kcal === 0) finding = `Cel na dziś: ${fmt(tg.kcal)} kcal i ${fmt(tg.p)} g białka. Zacznij od śniadania.`
-  else if (rem.kcal > 60) finding = `Zostało ${fmt(rem.kcal)} kcal i ${fmt(Math.max(0, rem.p))} g białka${openSlots.length ? ` na ${openSlots.length} ${openSlots.length === 1 ? 'posiłek' : 'posiłki'}` : ''}.`
-  else if (rem.kcal >= -150) finding = `Cel kaloryczny zrobiony${rem.p > 10 ? `, brakuje jeszcze ${fmt(rem.p)} g białka` : ''}.`
-  else finding = `${fmt(-rem.kcal)} kcal ponad cel. Jutro bez zmian, liczy się średnia z tygodnia.`
+  let status: React.ReactNode
+  if (total.kcal === 0) status = <>Cel: <b>{fmt(tg.kcal)}</b> kcal</>
+  else if (rem.kcal > 60) status = <>Zostało <b>{fmt(rem.kcal)}</b> kcal</>
+  else if (rem.kcal >= -150) status = <>Cel zrobiony{rem.p > 10 ? `, brakuje ${fmt(rem.p)} g białka` : ''}</>
+  else status = <><b style={{ color: 'var(--fat)' }}>{fmt(-rem.kcal)}</b> kcal ponad cel</>
 
-  const ranked = pickSlot ? rankMeals(meals.filter((m) => m.slot === pickSlot), map, rem, Math.max(1, openSlots.length)) : []
+  const rings = [
+    { value: total.kcal, max: tg.kcal, color: '#c6f24e', color2: '#7fd63a', label: 'kcal' },
+    { value: total.p, max: tg.p, color: '#ff5a6e', color2: '#ff2d8a', label: 'Białko' },
+    { value: total.c, max: tg.c, color: '#4ea8ff', color2: '#2f6bff', label: 'Węgle' },
+    { value: total.f, max: tg.f, color: '#ffb23f', color2: '#ff7a1f', label: 'Tłuszcz' },
+  ]
 
   return (
     <>
-      <header className="topbar">
+      <header className="largetitle">
         <div>
+          <p className="label" style={{ marginBottom: 2 }}>{DAYNAMES[now.getDay()]}, {now.getDate()} {MONTHS[now.getMonth()]}</p>
           <h1>Dziś</h1>
-          <p className="sub">{DAYNAMES[now.getDay()]}, {now.getDate()} {MONTHS[now.getMonth()]}</p>
         </div>
       </header>
 
-      <section className="panel" aria-labelledby="h-day">
+      <section className="card rings-card" aria-labelledby="h-day">
         <h2 id="h-day" className="hide">Kalorie i makro</h2>
-        <p style={{ fontWeight: 500, lineHeight: 1.4 }}>{finding}</p>
-        <div className="today-grid mt20">
-          <Ring value={total.kcal} max={tg.kcal} size={narrow ? 148 : 176} stroke={narrow ? 12 : 13}>
-            <div>
-              <div className="kpi" style={{ fontSize: narrow ? 30 : 34 }}><Num value={total.kcal} /></div>
-              <div className="faint small num">z {fmt(tg.kcal)} kcal</div>
+        <div className="rings-wrap">
+          <Rings rings={rings} size={narrow ? 150 : 172} stroke={narrow ? 13 : 15} />
+          <div>
+            <div className="hero-kcal"><Num value={total.kcal} /><small>kcal</small></div>
+            <div className="hero-left">{status}</div>
+            <div className="legend">
+              {rings.slice(1).map((r) => (
+                <div key={r.label}><i className="dot" style={{ background: r.color }} />{r.label}
+                  <b>{fmt(r.value)}<span> / {fmt(r.max)} g</span></b></div>
+              ))}
             </div>
-          </Ring>
-          <div className="list-gap" style={{ alignSelf: 'center' }}>
-            {([['Białko', total.p, tg.p, true], ['Węglowodany', total.c, tg.c, false], ['Tłuszcz', total.f, tg.f, false]] as const).map(([l, v, m, acc]) => (
-              <div key={l}>
-                <div className="between small"><span className="muted">{l}</span><span className="num nowrap"><b style={{ fontWeight: 600 }}>{fmt(v)}</b><span className="faint"> / {fmt(m)} g</span></span></div>
-                <div className="mt8"><Bar value={v} max={m} accent={acc} /></div>
-              </div>
-            ))}
           </div>
         </div>
       </section>
 
-      <section className="panel" aria-labelledby="h-meals">
-        <div className="panel-head"><h2 id="h-meals">Posiłki</h2><span className="meta num">{fmt(total.kcal)} kcal</span></div>
-        {SLOTS.map((sl) => {
-          const es = bySlot(sl.id)
-          const sum = es.reduce((a, e) => a + e.kcal, 0)
-          return (
-            <div key={sl.id} className="slot">
-              <div className="between">
-                <div className="flex"><span style={{ fontWeight: 600 }}>{sl.label}</span>{es.length > 0 && <span className="faint small num">{fmt(sum)} kcal</span>}</div>
-                <div className="flex" style={{ gap: 6 }}>
-                  <button className="btn btn-icon" aria-label={`Dodaj produkt: ${sl.label}`} onClick={() => setQuick(sl.id)}><Search /></button>
-                  <button className="btn" onClick={() => setPickSlot(sl.id)}>{es.length ? <Plus /> : null}{es.length ? 'Dodaj' : 'Wybierz'}</button>
-                </div>
+      <h2 className="section-label">Posiłki</h2>
+      {SLOTS.map((sl, i) => {
+        const es = bySlot(sl.id)
+        const sum = es.reduce((a, e) => a + e.kcal, 0)
+        const best = es.length === 0 ? rank(sl.id)[0] : undefined
+        return (
+          <motion.div key={sl.id} className="slot" initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.05 * i, duration: 0.5, ease: [0.23, 1, 0.32, 1] }}>
+            <div className="slot-head">
+              <span className="slot-name">{sl.label}{es.length > 0 && <span className="slot-kcal" style={{ color: '#fff' }}>{fmt(sum)} kcal</span>}</span>
+              <div className="flex" style={{ gap: 4 }}>
+                <button className="btn btn-icon btn-ghost" aria-label={`Dodaj produkt: ${sl.label}`} onClick={() => setQuick(sl.id)}><Search /></button>
+                <button className="link-more" onClick={() => setPickSlot(sl.id)}>{es.length ? 'Dodaj' : 'Wszystkie'}<ChevronRight size={16} /></button>
               </div>
-              <AnimatePresence initial={false}>
-                {es.map((e) => (
-                  <motion.button key={e.id} className="row" style={{ minHeight: 52, padding: '10px 0' }} onClick={() => setEntry(e)}
-                    initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: 'auto' }} exit={{ opacity: 0, height: 0 }}>
-                    <div className="grow"><div className="title">{e.name}</div>
-                      <div className="line2">B {fmt(e.p)} · W {fmt(e.c)} · T {fmt(e.f)}{e.detail ? ` · ${e.detail}` : ''}</div></div>
-                    <div className="end num">{fmt(e.kcal)}<span className="unit">kcal</span></div>
-                  </motion.button>
-                ))}
-              </AnimatePresence>
             </div>
-          )
-        })}
-      </section>
+            {best && (
+              <div className="suggest">
+                <button className="grow" style={{ textAlign: 'left', minWidth: 0 }} onClick={() => setDetail({ meal: best.meal, slot: sl.id })}>
+                  <div className="why">Proponuję</div>
+                  <div className="t">{best.meal.name}</div>
+                  <div className="s"><span style={{ color: '#fff' }}>{fmt(best.mac.kcal)} kcal</span> · <span style={{ color: 'var(--protein)' }}>{fmt(best.mac.p)} B</span> · {fmt(best.mac.c)} W · {fmt(best.mac.f)} T</div>
+                </button>
+                <motion.button className="add-fab" aria-label={`Zjedzone: ${best.meal.name}`} whileTap={{ scale: 0.85 }}
+                  onClick={async () => { haptic(); await logMeal(date, sl.id, best.meal.name, best.mac, 1, best.meal.id); toast(`Dodano: ${best.meal.name}`) }}>
+                  <Plus />
+                </motion.button>
+              </div>
+            )}
+            <AnimatePresence initial={false}>
+              {es.map((e) => (
+                <motion.button key={e.id} className="eaten" onClick={() => setEntry(e)}
+                  initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: 'auto' }} exit={{ opacity: 0, height: 0 }}>
+                  <i className="check"><Check /></i>
+                  <div className="grow" style={{ minWidth: 0 }}>
+                    <div className="t">{e.name}</div>
+                    <div className="s">{fmt(e.kcal)} kcal · {fmt(e.p)} B · {fmt(e.c)} W · {fmt(e.f)} T{e.detail ? ` · ${e.detail}` : ''}</div>
+                  </div>
+                </motion.button>
+              ))}
+            </AnimatePresence>
+          </motion.div>
+        )
+      })}
 
-      <div className="grid2 mt14 eq">
-        <section className="panel" aria-labelledby="h-w">
-          <div className="panel-head"><h2 id="h-w">Waga</h2><button className="meta" onClick={() => go('wiecej:waga')}>Wykres</button></div>
+      <div className="grid2 mt12">
+        <section className="card" aria-labelledby="h-w" style={{ padding: 16 }}>
+          <div className="card-head" style={{ marginBottom: 10 }}>
+            <h2 id="h-w" className="flex" style={{ gap: 6, fontSize: 15 }}><Scale size={16} color="var(--carbs)" /> Waga</h2>
+            <button className="link-more" onClick={() => go('wiecej:waga')}>Wykres</button>
+          </div>
           <NumInput value={weight?.kg ?? null} suffix="kg" placeholder={lastW ? fmtKg(lastW.kg) : '75'} aria-label="Dzisiejsza waga"
             onBlur={() => weight && toast(`Zapisano ${fmtKg(weight.kg)} kg`)}
             onChange={async (v) => {
               if (v && v > 30 && v < 250) { await db.weights.put({ date, kg: v }); await saveSettings({ weight: v }) }
               else if (v === null) await db.weights.delete(date)
             }} />
-          <p className="faint small mt8">Rano, po toalecie, przed jedzeniem.</p>
+          <p className="faint mt8" style={{ fontSize: 12 }}>Rano, na czczo</p>
         </section>
-        <motion.button className="panel" style={{ textAlign: 'left', marginTop: 0 }} onClick={() => go('trening')} whileTap={{ scale: 0.98 }} aria-labelledby="h-t">
-          <div className="panel-head"><h2 id="h-t">Trening</h2><Dumbbell className="chev" /></div>
-          <p style={{ fontWeight: 500 }}>{plan.off ? 'Wolne' : plan.title.split('– ')[1] ?? plan.title}</p>
-          {top?.target ? <p className="mt8"><span className="kpi accent" style={{ fontSize: 22 }}>{top.target}</span> <span className="faint small">× {top.reps}</span></p>
-            : <p className="faint small mt8">{plan.off ? 'Regeneracja' : `${plan.rows.length} ćwiczenia`}</p>}
+        <motion.button className="card" style={{ textAlign: 'left', marginTop: 0, padding: 16 }} onClick={() => go('trening')} whileTap={{ scale: 0.97 }} aria-labelledby="h-t">
+          <div className="card-head" style={{ marginBottom: 10 }}>
+            <h2 id="h-t" className="flex" style={{ gap: 6, fontSize: 15 }}><Dumbbell size={16} color="var(--kcal)" /> Trening</h2>
+            <ChevronRight className="chev" />
+          </div>
+          <p style={{ fontWeight: 650, fontSize: 15, lineHeight: 1.25 }}>{plan.off ? 'Dzień wolny' : plan.title.split('– ')[1] ?? plan.title}</p>
+          {top?.target ? <p className="mt8"><span className="kpi accent">{top.target}</span> <span className="faint num" style={{ fontWeight: 700 }}>× {top.reps}</span></p>
+            : <p className="faint small mt8">{plan.off ? 'Regeneracja' : `${plan.rows.length} ćwiczeń`}</p>}
         </motion.button>
       </div>
 
-      <MealPickSheet slot={pickSlot} onClose={() => setPickSlot(null)} ranked={ranked} onPick={setDetail} />
-      <MealDetail meal={detail} onClose={() => { setDetail(null); setPickSlot(null) }} defaultSlot={pickSlot ?? undefined} />
+      <MealPickSheet slot={pickSlot} onClose={() => setPickSlot(null)} ranked={pickSlot ? rank(pickSlot) : []}
+        onPick={(m) => setDetail({ meal: m, slot: pickSlot! })} />
+      <MealDetail meal={detail?.meal ?? null} onClose={() => { setDetail(null); setPickSlot(null) }} defaultSlot={detail?.slot} />
       <QuickProduct slot={quick} onClose={() => setQuick(null)} />
       <Sheet open={!!entry} onClose={() => setEntry(null)} title={entry?.name ?? ''}>
         {entry && (
           <>
-            <p className="muted num">{fmt(entry.kcal)} kcal · B {fmt(entry.p)} · W {fmt(entry.c)} · T {fmt(entry.f)}</p>
+            <div className="grid4">
+              {([['kcal', entry.kcal, '#fff'], ['Białko', entry.p, 'var(--protein)'], ['Węgle', entry.c, 'var(--carbs)'], ['Tłuszcz', entry.f, 'var(--fat)']] as const).map(([l, v, c]) => (
+                <div key={l} className="inset" style={{ padding: 12 }}><div className="kpi" style={{ fontSize: 22, color: c }}>{fmt(v)}</div><div className="faint" style={{ fontSize: 12, fontWeight: 600 }}>{l}</div></div>
+              ))}
+            </div>
             <button className="btn btn-danger btn-block mt20" onClick={async () => { await db.log.delete(entry.id!); toast('Usunięto z dziś'); setEntry(null) }}><Trash2 /> Usuń z dziś</button>
           </>
         )}
@@ -139,8 +166,8 @@ function MealPickSheet({ slot, onClose, ranked, onPick }: { slot: Slot | null; o
   const label = SLOTS.find((x) => x.id === slot)?.label
   return (
     <Sheet open={!!slot} onClose={onClose} title={label ?? ''}>
-      <p className="faint small">Ułożone od tego, co najlepiej domyka resztę dnia.</p>
-      <MealList items={ranked} onPick={onPick} bestTag />
+      <p className="muted small">Od tego, co najlepiej domyka resztę dnia.</p>
+      <div className="mt12"><MealList items={ranked} onPick={onPick} bestTag /></div>
     </Sheet>
   )
 }
@@ -162,12 +189,12 @@ function QuickProduct({ slot, onClose }: { slot: Slot | null; onClose: () => voi
     <Sheet open={!!slot} onClose={close} title={p ? p.name : 'Dodaj produkt'}>
       {!p ? (
         <>
-          <div className="search"><Search /><input className="input" autoFocus placeholder="Szukaj w moich produktach" value={q} onChange={(e) => setQ(e.target.value)} /></div>
+          <div className="search"><Search /><input className="input" enterKeyHint="search" placeholder="Szukaj w moich produktach" value={q} onChange={(e) => setQ(e.target.value)} /></div>
           <div className="mt8">
             {found.map((x) => (
               <button key={x.id} className="row" onClick={() => setSel(x.id)}>
-                {x.photo ? <img className="thumb" src={x.photo} alt="" /> : null}
-                <div className="grow"><div className="title">{x.name}</div><div className="line2">{fmt(x.kcal)} kcal · B {fmt(x.p, 1)} na 100 g</div></div>
+                <span className="pav">{x.photo ? <img src={x.photo} alt="" /> : <MacroDonut p={x.p} c={x.c} f={x.f} />}</span>
+                <div className="grow"><div className="title">{x.name}</div><div className="line2 num">{fmt(x.kcal)} kcal · {fmt(x.p, 1)} g białka / 100 g</div></div>
                 <ChevronRight className="chev" />
               </button>
             ))}
@@ -179,8 +206,13 @@ function QuickProduct({ slot, onClose }: { slot: Slot | null; onClose: () => voi
             {[50, 100, 150, 200].map((v) => <button key={v} className="chip" aria-pressed={g === v} onClick={() => setG(v)}>{v} g</button>)}
           </div>
           <div className="mt12"><NumInput value={g} onChange={setG} suffix="g" aria-label="Gramy" /></div>
-          <p className="mt16 num" style={{ fontWeight: 500 }}>{fmt(mac.kcal)} kcal · B {fmt(mac.p, 1)} · W {fmt(mac.c, 1)} · T {fmt(mac.f, 1)}</p>
-          <button className="btn btn-primary btn-block mt20" disabled={!g} onClick={async () => {
+          <div className="inset mt16">
+            <div className="between"><span className="kpi">{fmt(mac.kcal)}<span className="unit">kcal</span></span>
+              <span className="num" style={{ fontWeight: 800, fontSize: 14 }}>
+                <span style={{ color: 'var(--protein)' }}>{fmt(mac.p, 1)} B</span> · <span style={{ color: 'var(--carbs)' }}>{fmt(mac.c, 1)} W</span> · <span style={{ color: 'var(--fat)' }}>{fmt(mac.f, 1)} T</span></span></div>
+            <div className="mt12"><Meter value={mac.kcal} max={Math.max(mac.kcal, 800)} color="var(--kcal)" /></div>
+          </div>
+          <button className="btn btn-accent btn-block mt20" disabled={!g} onClick={async () => {
             await logMeal(today(), slot!, `${p.name} ${g} g`, mac, 1)
             toast(`Dodano: ${p.name}`)
             close()
